@@ -1,0 +1,116 @@
+{
+  "name": "Stable-Baselines3",
+  "url": "https://github.com/DLR-RM/stable-baselines3.git",
+  "commit": "ee8a77defb0ea8c02d3f1096ea24aa3556452030",
+  "category": "科学计算与强化学习",
+  "paths": [
+    "stable_baselines3/common/torch_layers.py",
+    "stable_baselines3/common/utils.py",
+    "stable_baselines3/common/policies.py",
+    "stable_baselines3/ppo"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 2222,
+      "before": {
+        "L1": 4,
+        "L2": 5,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 5,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 5,
+      "risks_after": 5,
+      "python_files": 6,
+      "ast_parsed": 6,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 7.984,
+      "runtime": {
+        "file": "stable_baselines3/common/torch_layers.py",
+        "entry": "MlpExtractor",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "b5a9fdf013ea55e0119715932cc7f82f5d3f20850199d2e0114062777126dce9",
+        "preloaded": [],
+        "dependencies": {
+          "stable_baselines3/common/utils.py": "2ba21ef5ffff553e88d85a6c4cf3b438bfba6f8686ee46e2e2de38a56a6273fa"
+        },
+        "status": "pass",
+        "shape": [
+          2,
+          4
+        ],
+        "sum": 2.3450944423675537,
+        "seconds": 10.542
+      }
+    },
+    "rocm": {
+      "lines": 2222,
+      "before": {
+        "L1": 0,
+        "L2": 5,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 5,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 5,
+      "risks_after": 5,
+      "python_files": 6,
+      "ast_parsed": 6,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 4.158,
+      "runtime": {
+        "file": "stable_baselines3/common/torch_layers.py",
+        "entry": "MlpExtractor",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "b5a9fdf013ea55e0119715932cc7f82f5d3f20850199d2e0114062777126dce9",
+        "preloaded": [],
+        "dependencies": {
+          "stable_baselines3/common/utils.py": "779e6c49dfb1e961665178fe609aa1661429feb6906ec88f2c456664e9867257"
+        },
+        "status": "pass",
+        "shape": [
+          2,
+          4
+        ],
+        "sum": 2.3450944423675537,
+        "seconds": 9.981
+      }
+    }
+  },
+  "files": 6,
+  "checkout_seconds": 0.618,
+  "seconds": 33.436
+}
+BENCH_PROBE {"file": "stable_baselines3/common/torch_layers.py", "entry": "MlpExtractor", "stage": "forward", "imported": true, "source_sha256": "b5a9fdf013ea55e0119715932cc7f82f5d3f20850199d2e0114062777126dce9", "preloaded": [], "dependencies": {"stable_baselines3/common/utils.py": "2ba21ef5ffff553e88d85a6c4cf3b438bfba6f8686ee46e2e2de38a56a6273fa"}, "status": "pass", "shape": [2, 4], "sum": 2.3450944423675537}
+
+BENCH_PROBE {"file": "stable_baselines3/common/torch_layers.py", "entry": "MlpExtractor", "stage": "forward", "imported": true, "source_sha256": "b5a9fdf013ea55e0119715932cc7f82f5d3f20850199d2e0114062777126dce9", "preloaded": [], "dependencies": {"stable_baselines3/common/utils.py": "779e6c49dfb1e961665178fe609aa1661429feb6906ec88f2c456664e9867257"}, "status": "pass", "shape": [2, 4], "sum": 2.3450944423675537}

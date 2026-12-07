@@ -1,0 +1,62 @@
+name: npu-port review
+description: Review PyTorch portability and performance on changed Python lines.
+inputs:
+  token:
+    description: Token with contents read and pull-requests write
+    default: ${{ github.token }}
+  bot-login:
+    description: Login of the token owner, used to update its own reviews
+    default: 'github-actions[bot]'
+  target:
+    description: Hardware target (ascend or rocm)
+    default: ascend
+  fail-on-l1:
+    description: Return exit code 1 for new L1 findings
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install the scanner from the action revision
+      id: install
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        work=$(mktemp -d "$RUNNER_TEMP/npu-port.XXXXXXXX")
+        python -I -m venv "$work/venv"
+        "$work/venv/bin/python" -I -m pip install "$ACTION_DIR/../.."
+        echo "directory=$work" >> "$GITHUB_OUTPUT"
+    - name: Review immutable PR snapshots
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      env:
+        NPU_PORT_REVIEW_DIR: ${{ steps.install.outputs.directory }}
+        GITHUB_TOKEN: ${{ inputs.token }}
+        NPU_PORT_BOT_LOGIN: ${{ inputs.bot-login }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        TARGET: ${{ inputs.target }}
+        FAIL_ON_L1: ${{ inputs.fail-on-l1 }}
+      run: |
+        set -euo pipefail
+        [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+        db="$NPU_PORT_REVIEW_DIR/objects.git"
+        git init --quiet --bare "$db"
+        git -C "$db" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+        # Limit credentials to this server and process, including lazy blob reads.
+        export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraHeader"
+        GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+        export GIT_CONFIG_VALUE_0
+        git -C "$db" fetch --quiet --filter=blob:none --no-tags origin "$BASE_SHA" "$HEAD_SHA"
+        args=(--repo "$db" --target "$TARGET")
+        case "$FAIL_ON_L1" in
+          true) args+=(--fail-on-l1) ;;
+          false) ;;
+          *) echo 'fail-on-l1 must be true or false' >&2; exit 2 ;;
+        esac
+        "$NPU_PORT_REVIEW_DIR/venv/bin/python" -I -m npu_port.ci.github.ci_bot "${args[@]}"

@@ -114,8 +114,31 @@ def _backend(torch, state):
     npu.conv = SimpleNamespace(allow_hf32=True)
     if hasattr(torch.cpu, "Stream"):
         npu.Stream = torch.cpu.Stream
-        npu.stream = torch.cpu.stream
-        npu.default_stream = npu.current_stream = lambda device=None: torch.cpu.current_stream()
+        default_stream = torch.cpu.current_stream()
+        streams = threading.local()
+
+        def set_stream(stream):
+            if stream is not None:
+                streams.current = stream
+
+        def current_stream(device=None):
+            check(device)
+            return getattr(streams, "current", default_stream)
+
+        @contextmanager
+        def select_stream(stream):
+            previous = current_stream()
+            set_stream(stream)
+            try:
+                with torch.cpu.stream(stream):
+                    yield
+            finally:
+                set_stream(previous)
+
+        npu.stream = select_stream
+        npu.default_stream = lambda device=None: default_stream
+        npu.current_stream = current_stream
+        npu.set_stream = set_stream
     npu.Event = lambda enable_timing=False, **kw: torch.Event(device="cpu", enable_timing=enable_timing, **kw)
     return npu
 
@@ -303,6 +326,13 @@ def activate_mock_rocm():
         _local.state = state
         stack.callback(delattr, _local, "state")
         api = _backend(torch, state)
+
+        # A CPU smoke run supports no architecture-specific acceleration.
+        def capability(device=None):
+            api.device(device)
+            return (0, 0)
+
+        api.get_device_capability = capability
         # CPU operations run eagerly, including the optimizer graph-capture probe.
         api.is_current_stream_capturing = lambda: False
         for name, value in vars(api).items():

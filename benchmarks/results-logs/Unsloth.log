@@ -1,0 +1,103 @@
+{
+  "name": "Unsloth",
+  "url": "https://github.com/unslothai/unsloth.git",
+  "commit": "923e2ed5f35eb745930f880899a8b21ba554e82e",
+  "category": "LLM 训练与微调",
+  "paths": [
+    "unsloth/models/llama.py",
+    "unsloth/kernels/rms_layernorm.py",
+    "unsloth/models/diffusion_loss.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 8006,
+      "before": {
+        "L1": 12,
+        "L2": 8,
+        "L3": 15
+      },
+      "after": {
+        "L1": 0,
+        "L2": 8,
+        "L3": 15
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 2,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 44.873,
+      "runtime": {
+        "file": "unsloth/models/diffusion_loss.py",
+        "entry": "chunked_cross_entropy",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "017e3c9e968db90d23575ffe591f4f9912a8ed4e566a459310889eba8c08a38d",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [],
+        "sum": 13.354963302612305,
+        "seconds": 7.571
+      }
+    },
+    "rocm": {
+      "lines": 8006,
+      "before": {
+        "L1": 0,
+        "L2": 5,
+        "L3": 15
+      },
+      "after": {
+        "L1": 0,
+        "L2": 5,
+        "L3": 15
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 14.536,
+      "runtime": {
+        "file": "unsloth/models/diffusion_loss.py",
+        "entry": "chunked_cross_entropy",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "017e3c9e968db90d23575ffe591f4f9912a8ed4e566a459310889eba8c08a38d",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [],
+        "sum": 13.354963302612305,
+        "seconds": 7.58
+      }
+    }
+  },
+  "files": 3,
+  "checkout_seconds": 0.703,
+  "seconds": 75.388
+}
+BENCH_PROBE {"file": "unsloth/models/diffusion_loss.py", "entry": "chunked_cross_entropy", "stage": "forward", "imported": true, "source_sha256": "017e3c9e968db90d23575ffe591f4f9912a8ed4e566a459310889eba8c08a38d", "preloaded": [], "status": "pass", "shape": [], "sum": 13.354963302612305}
+
+BENCH_PROBE {"file": "unsloth/models/diffusion_loss.py", "entry": "chunked_cross_entropy", "stage": "forward", "imported": true, "source_sha256": "017e3c9e968db90d23575ffe591f4f9912a8ed4e566a459310889eba8c08a38d", "preloaded": [], "status": "pass", "shape": [], "sum": 13.354963302612305}

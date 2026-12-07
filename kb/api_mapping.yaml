@@ -39,6 +39,14 @@
   level: L1
   auto_fixable: true
   note: 在设备描述字符串中识别 NPU 类型，保留原条件表达式。
+- id: cuda.sm_guard
+  kind: guard
+  pattern: torch.cuda.get_device_capability
+  replacement: "False"
+  fix_mode: rewrite_call
+  level: L1
+  auto_fixable: true
+  note: Ascend 目标不支持 NVIDIA SM 专用分支。保留布尔短路并采用上游回退路径。
 - id: cuda.is_available
   pattern: torch.cuda.is_available
   replacement: torch.npu.is_available
@@ -158,6 +166,20 @@
   level: L1
   auto_fixable: true
   note: 将该上下文切换到传入的 NPU 执行流。
+- id: cuda.set_stream
+  pattern: torch.cuda.set_stream
+  replacement: torch.npu.set_stream
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 在当前设备上选择已创建的 NPU 执行流。
+- id: cuda.device_context
+  pattern: torch.cuda.device
+  replacement: torch.npu.device
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 迁移当前设备上下文，并保留设备编号。
 - id: cuda.stream
   pattern: torch.cuda.Stream
   replacement: torch.npu.Stream

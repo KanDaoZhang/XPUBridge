@@ -335,6 +335,12 @@ class PythonVisitor(cst.CSTVisitor):
     def visit_Call(self, node: cst.Call) -> None:
         if name := self._imported_name(node.func):
             for rule in self.rules.lookup("symbol", name) + self.rules.lookup("call", name):
+                if rule.id == "cuda.is_available" and self._guards_cuda_capability(node):
+                    guard = self.rules.lookup("guard", "torch.cuda.get_device_capability")
+                    if guard:
+                        self._emit(guard[0], node)
+                        self._edit(guard[0], node)
+                        continue
                 self._emit(rule, node)
                 if rule.no_args and node.args:
                     self._needs_review(f"{name} 的带参版本需要手工核实目标签名。")
@@ -371,6 +377,24 @@ class PythonVisitor(cst.CSTVisitor):
                         self._edit(rule, node)
         self._device_arguments(node, name)
 
+    def _guards_cuda_capability(self, node: cst.Call) -> bool:
+        parent = self.get_metadata(ParentNodeProvider, node, None)
+        if not (
+            not node.args
+            and isinstance(parent, cst.BooleanOperation)
+            and isinstance(parent.operator, cst.And)
+            and parent.left is node
+            and isinstance(parent.right, cst.Comparison)
+        ):
+            return False
+        probe = parent.right.left
+        if isinstance(probe, cst.Subscript):
+            probe = probe.value
+        return (
+            isinstance(probe, cst.Call)
+            and self._imported_name(probe.func) == "torch.cuda.get_device_capability"
+        )
+
     def _device_arguments(self, node: cst.Call, name: str | None) -> None:
         func = node.func
         if not any(
@@ -403,6 +427,7 @@ class PythonVisitor(cst.CSTVisitor):
                     or name
                     in (
                         "torch.cuda.set_device",
+                        "torch.cuda.device",
                         "torch.cuda.synchronize",
                         "torch.cuda.get_device_name",
                         "torch.cuda.current_stream",

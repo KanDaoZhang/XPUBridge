@@ -1,0 +1,112 @@
+{
+  "name": "nanoGPT",
+  "url": "https://github.com/karpathy/nanoGPT.git",
+  "commit": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+  "category": "LLM 训练与微调",
+  "paths": [
+    "model.py",
+    "train.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 666,
+      "before": {
+        "L1": 11,
+        "L2": 7,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 6,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.14285714285714285,
+      "risks_before": 3,
+      "risks_after": 2,
+      "python_files": 2,
+      "ast_parsed": 2,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 7.339,
+      "runtime": {
+        "file": "model.py",
+        "entry": "GPT",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "7c01703240dbec5d554527dc666e35b3df8391d0b117fddc07afcf325a21d11c",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          1,
+          1,
+          16
+        ],
+        "sum": 0.2578413588926196,
+        "seconds": 7.632
+      }
+    },
+    "rocm": {
+      "lines": 666,
+      "before": {
+        "L1": 1,
+        "L2": 5,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.2,
+      "risks_before": 3,
+      "risks_after": 2,
+      "python_files": 2,
+      "ast_parsed": 2,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 7.537,
+      "runtime": {
+        "file": "model.py",
+        "entry": "GPT",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "7c01703240dbec5d554527dc666e35b3df8391d0b117fddc07afcf325a21d11c",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          1,
+          1,
+          16
+        ],
+        "sum": 0.2578413588926196,
+        "seconds": 7.682
+      }
+    }
+  },
+  "files": 2,
+  "checkout_seconds": 1.007,
+  "seconds": 31.327
+}
+number of parameters: 0.00M
+BENCH_PROBE {"file": "model.py", "entry": "GPT", "stage": "forward", "imported": true, "source_sha256": "7c01703240dbec5d554527dc666e35b3df8391d0b117fddc07afcf325a21d11c", "preloaded": [], "status": "pass", "shape": [1, 1, 16], "sum": 0.2578413588926196}
+
+number of parameters: 0.00M
+BENCH_PROBE {"file": "model.py", "entry": "GPT", "stage": "forward", "imported": true, "source_sha256": "7c01703240dbec5d554527dc666e35b3df8391d0b117fddc07afcf325a21d11c", "preloaded": [], "status": "pass", "shape": [1, 1, 16], "sum": 0.2578413588926196}

@@ -1,0 +1,699 @@
+{
+  "name": "Timm",
+  "url": "https://github.com/huggingface/pytorch-image-models.git",
+  "commit": "e44f14d7d2f557b9f3add82ee4f1ed2beefbb30d",
+  "category": "科学计算与强化学习",
+  "paths": [
+    "timm/models/vision_transformer.py",
+    "timm/layers/mlp.py",
+    "timm/layers/drop.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 4508,
+      "before": {
+        "L1": 0,
+        "L2": 3,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 2,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.3333333333333333,
+      "risks_before": 3,
+      "risks_after": 2,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 44.661,
+      "runtime": {
+        "file": "timm/models/vision_transformer.py",
+        "entry": "Attention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "2da33fec324bfe21ad9145d58ccf6a2c7a2d3f58786edc8aaf0761e0e255dbbc",
+        "preloaded": [
+          "timm"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.8381600826978683,
+        "seconds": 9.086
+      }
+    },
+    "rocm": {
+      "lines": 4508,
+      "before": {
+        "L1": 0,
+        "L2": 3,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 2,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.3333333333333333,
+      "risks_before": 3,
+      "risks_after": 2,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 44.816,
+      "runtime": {
+        "file": "timm/models/vision_transformer.py",
+        "entry": "Attention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "2da33fec324bfe21ad9145d58ccf6a2c7a2d3f58786edc8aaf0761e0e255dbbc",
+        "preloaded": [
+          "timm"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.8381600826978683,
+        "seconds": 9.071
+      }
+    }
+  },
+  "files": 3,
+  "checkout_seconds": 0.779,
+  "seconds": 108.537
+}
+BENCH_PROBE {"file": "timm/models/vision_transformer.py", "entry": "Attention", "stage": "forward", "imported": true, "source_sha256": "2da33fec324bfe21ad9145d58ccf6a2c7a2d3f58786edc8aaf0761e0e255dbbc", "preloaded": ["timm"], "status": "pass", "shape": [2, 3, 8], "sum": 0.8381600826978683}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2417: UserWarning: Overwriting vit_tiny_patch16_224 in registry with timm.models.vision_transformer.vit_tiny_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2426: UserWarning: Overwriting vit_tiny_patch16_384 in registry with timm.models.vision_transformer.vit_tiny_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2435: UserWarning: Overwriting vit_small_patch32_224 in registry with timm.models.vision_transformer.vit_small_patch32_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2444: UserWarning: Overwriting vit_small_patch32_384 in registry with timm.models.vision_transformer.vit_small_patch32_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2453: UserWarning: Overwriting vit_small_patch16_224 in registry with timm.models.vision_transformer.vit_small_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2462: UserWarning: Overwriting vit_small_patch16_384 in registry with timm.models.vision_transformer.vit_small_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2471: UserWarning: Overwriting vit_small_patch8_224 in registry with timm.models.vision_transformer.vit_small_patch8_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2480: UserWarning: Overwriting vit_base_patch32_224 in registry with timm.models.vision_transformer.vit_base_patch32_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2490: UserWarning: Overwriting vit_base_patch32_384 in registry with timm.models.vision_transformer.vit_base_patch32_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2500: UserWarning: Overwriting vit_base_patch16_224 in registry with timm.models.vision_transformer.vit_base_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2510: UserWarning: Overwriting vit_base_patch16_384 in registry with timm.models.vision_transformer.vit_base_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2520: UserWarning: Overwriting vit_base_patch8_224 in registry with timm.models.vision_transformer.vit_base_patch8_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2530: UserWarning: Overwriting vit_large_patch32_224 in registry with timm.models.vision_transformer.vit_large_patch32_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2539: UserWarning: Overwriting vit_large_patch32_384 in registry with timm.models.vision_transformer.vit_large_patch32_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2549: UserWarning: Overwriting vit_large_patch16_224 in registry with timm.models.vision_transformer.vit_large_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2559: UserWarning: Overwriting vit_large_patch16_384 in registry with timm.models.vision_transformer.vit_large_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2569: UserWarning: Overwriting vit_large_patch14_224 in registry with timm.models.vision_transformer.vit_large_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2578: UserWarning: Overwriting vit_huge_patch14_224 in registry with timm.models.vision_transformer.vit_huge_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2587: UserWarning: Overwriting vit_giant_patch14_224 in registry with timm.models.vision_transformer.vit_giant_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2596: UserWarning: Overwriting vit_gigantic_patch14_224 in registry with timm.models.vision_transformer.vit_gigantic_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2606: UserWarning: Overwriting vit_base_patch16_224_miil in registry with timm.models.vision_transformer.vit_base_patch16_224_miil. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2617: UserWarning: Overwriting vit_medium_patch16_gap_240 in registry with timm.models.vision_transformer.vit_medium_patch16_gap_240. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2629: UserWarning: Overwriting vit_medium_patch16_gap_256 in registry with timm.models.vision_transformer.vit_medium_patch16_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2641: UserWarning: Overwriting vit_medium_patch16_gap_384 in registry with timm.models.vision_transformer.vit_medium_patch16_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2653: UserWarning: Overwriting vit_betwixt_patch16_gap_256 in registry with timm.models.vision_transformer.vit_betwixt_patch16_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2665: UserWarning: Overwriting vit_base_patch16_gap_224 in registry with timm.models.vision_transformer.vit_base_patch16_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2676: UserWarning: Overwriting vit_huge_patch14_gap_224 in registry with timm.models.vision_transformer.vit_huge_patch14_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2687: UserWarning: Overwriting vit_huge_patch16_gap_448 in registry with timm.models.vision_transformer.vit_huge_patch16_gap_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2698: UserWarning: Overwriting vit_giant_patch16_gap_224 in registry with timm.models.vision_transformer.vit_giant_patch16_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2710: UserWarning: Overwriting vit_xsmall_patch16_clip_224 in registry with timm.models.vision_transformer.vit_xsmall_patch16_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2719: UserWarning: Overwriting vit_medium_patch32_clip_224 in registry with timm.models.vision_transformer.vit_medium_patch32_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2729: UserWarning: Overwriting vit_medium_patch16_clip_224 in registry with timm.models.vision_transformer.vit_medium_patch16_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2738: UserWarning: Overwriting vit_betwixt_patch32_clip_224 in registry with timm.models.vision_transformer.vit_betwixt_patch32_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2748: UserWarning: Overwriting vit_base_patch32_clip_224 in registry with timm.models.vision_transformer.vit_base_patch32_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2759: UserWarning: Overwriting vit_base_patch32_clip_256 in registry with timm.models.vision_transformer.vit_base_patch32_clip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2770: UserWarning: Overwriting vit_base_patch32_clip_384 in registry with timm.models.vision_transformer.vit_base_patch32_clip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2781: UserWarning: Overwriting vit_base_patch32_clip_448 in registry with timm.models.vision_transformer.vit_base_patch32_clip_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2792: UserWarning: Overwriting vit_base_patch16_clip_224 in registry with timm.models.vision_transformer.vit_base_patch16_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2802: UserWarning: Overwriting vit_base_patch16_clip_384 in registry with timm.models.vision_transformer.vit_base_patch16_clip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2812: UserWarning: Overwriting vit_base_patch16_plus_clip_240 in registry with timm.models.vision_transformer.vit_base_patch16_plus_clip_240. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2822: UserWarning: Overwriting vit_large_patch14_clip_224 in registry with timm.models.vision_transformer.vit_large_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2832: UserWarning: Overwriting vit_large_patch14_clip_336 in registry with timm.models.vision_transformer.vit_large_patch14_clip_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2842: UserWarning: Overwriting vit_huge_patch14_clip_224 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2852: UserWarning: Overwriting vit_huge_patch14_clip_336 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2862: UserWarning: Overwriting vit_huge_patch14_clip_378 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2872: UserWarning: Overwriting vit_giant_patch14_clip_224 in registry with timm.models.vision_transformer.vit_giant_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2884: UserWarning: Overwriting vit_gigantic_patch14_clip_224 in registry with timm.models.vision_transformer.vit_gigantic_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2896: UserWarning: Overwriting vit_base_patch32_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_base_patch32_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2908: UserWarning: Overwriting vit_base_patch16_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_base_patch16_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2920: UserWarning: Overwriting vit_large_patch14_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_large_patch14_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2932: UserWarning: Overwriting vit_large_patch14_clip_quickgelu_336 in registry with timm.models.vision_transformer.vit_large_patch14_clip_quickgelu_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2944: UserWarning: Overwriting vit_huge_patch14_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2956: UserWarning: Overwriting vit_huge_patch14_clip_quickgelu_378 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_quickgelu_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2968: UserWarning: Overwriting vit_gigantic_patch14_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_gigantic_patch14_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2982: UserWarning: Overwriting vit_base_patch32_plus_256 in registry with timm.models.vision_transformer.vit_base_patch32_plus_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:2992: UserWarning: Overwriting vit_base_patch16_plus_240 in registry with timm.models.vision_transformer.vit_base_patch16_plus_240. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3002: UserWarning: Overwriting vit_base_patch16_rpn_224 in registry with timm.models.vision_transformer.vit_base_patch16_rpn_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3014: UserWarning: Overwriting vit_small_patch16_36x1_224 in registry with timm.models.vision_transformer.vit_small_patch16_36x1_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3026: UserWarning: Overwriting vit_small_patch16_18x2_224 in registry with timm.models.vision_transformer.vit_small_patch16_18x2_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3039: UserWarning: Overwriting vit_base_patch16_18x2_224 in registry with timm.models.vision_transformer.vit_base_patch16_18x2_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3051: UserWarning: Overwriting eva_large_patch14_196 in registry with timm.models.vision_transformer.eva_large_patch14_196. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3060: UserWarning: Overwriting eva_large_patch14_336 in registry with timm.models.vision_transformer.eva_large_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3068: UserWarning: Overwriting flexivit_small in registry with timm.models.vision_transformer.flexivit_small. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3077: UserWarning: Overwriting flexivit_base in registry with timm.models.vision_transformer.flexivit_base. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3086: UserWarning: Overwriting flexivit_large in registry with timm.models.vision_transformer.flexivit_large. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3095: UserWarning: Overwriting vit_base_patch16_xp_224 in registry with timm.models.vision_transformer.vit_base_patch16_xp_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3108: UserWarning: Overwriting vit_large_patch14_xp_224 in registry with timm.models.vision_transformer.vit_large_patch14_xp_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3121: UserWarning: Overwriting vit_huge_patch14_xp_224 in registry with timm.models.vision_transformer.vit_huge_patch14_xp_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3134: UserWarning: Overwriting vit_small_patch14_dinov2 in registry with timm.models.vision_transformer.vit_small_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3144: UserWarning: Overwriting vit_base_patch14_dinov2 in registry with timm.models.vision_transformer.vit_base_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3154: UserWarning: Overwriting vit_large_patch14_dinov2 in registry with timm.models.vision_transformer.vit_large_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3164: UserWarning: Overwriting vit_giant_patch14_dinov2 in registry with timm.models.vision_transformer.vit_giant_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3181: UserWarning: Overwriting vit_small_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_small_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3194: UserWarning: Overwriting vit_base_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_base_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3207: UserWarning: Overwriting vit_large_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_large_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3220: UserWarning: Overwriting vit_giant_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_giant_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3237: UserWarning: Overwriting vit_base_patch32_siglip_256 in registry with timm.models.vision_transformer.vit_base_patch32_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3248: UserWarning: Overwriting vit_base_patch16_siglip_224 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3258: UserWarning: Overwriting vit_base_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3268: UserWarning: Overwriting vit_base_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3278: UserWarning: Overwriting vit_base_patch16_siglip_512 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3288: UserWarning: Overwriting vit_large_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3298: UserWarning: Overwriting vit_large_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3308: UserWarning: Overwriting vit_large_patch16_siglip_512 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3319: UserWarning: Overwriting vit_so400m_patch14_siglip_224 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3329: UserWarning: Overwriting vit_so400m_patch14_siglip_378 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3340: UserWarning: Overwriting vit_so400m_patch14_siglip_384 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3350: UserWarning: Overwriting vit_so400m_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3361: UserWarning: Overwriting vit_so400m_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3372: UserWarning: Overwriting vit_so400m_patch16_siglip_512 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3383: UserWarning: Overwriting vit_giantopt_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3394: UserWarning: Overwriting vit_giantopt_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3405: UserWarning: Overwriting vit_base_patch32_siglip_gap_256 in registry with timm.models.vision_transformer.vit_base_patch32_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3416: UserWarning: Overwriting vit_base_patch16_siglip_gap_224 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3427: UserWarning: Overwriting vit_base_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3438: UserWarning: Overwriting vit_base_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3449: UserWarning: Overwriting vit_base_patch16_siglip_gap_512 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3460: UserWarning: Overwriting vit_large_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3471: UserWarning: Overwriting vit_large_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3482: UserWarning: Overwriting vit_large_patch16_siglip_gap_512 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_gap_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3493: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_224 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3505: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_378 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3517: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_384 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3529: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_448 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3541: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_896 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_896. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3553: UserWarning: Overwriting vit_so400m_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3565: UserWarning: Overwriting vit_so400m_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3576: UserWarning: Overwriting vit_so400m_patch16_siglip_gap_512 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_gap_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3587: UserWarning: Overwriting vit_giantopt_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3598: UserWarning: Overwriting vit_giantopt_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3610: UserWarning: Overwriting vit_wee_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_wee_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3621: UserWarning: Overwriting vit_pwee_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_pwee_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3632: UserWarning: Overwriting vit_little_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_little_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3643: UserWarning: Overwriting vit_little_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_little_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3654: UserWarning: Overwriting vit_medium_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_medium_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3665: UserWarning: Overwriting vit_medium_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_medium_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3676: UserWarning: Overwriting vit_mediumd_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_mediumd_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3687: UserWarning: Overwriting vit_mediumd_patch16_reg4_gap_384 in registry with timm.models.vision_transformer.vit_mediumd_patch16_reg4_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3698: UserWarning: Overwriting vit_betwixt_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_betwixt_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3709: UserWarning: Overwriting vit_betwixt_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_betwixt_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3720: UserWarning: Overwriting vit_betwixt_patch16_reg4_gap_384 in registry with timm.models.vision_transformer.vit_betwixt_patch16_reg4_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3731: UserWarning: Overwriting vit_base_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_base_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3742: UserWarning: Overwriting vit_so150m_patch16_reg4_map_256 in registry with timm.models.vision_transformer.vit_so150m_patch16_reg4_map_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3754: UserWarning: Overwriting vit_so150m_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_so150m_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3766: UserWarning: Overwriting vit_so150m_patch16_reg4_gap_384 in registry with timm.models.vision_transformer.vit_so150m_patch16_reg4_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3778: UserWarning: Overwriting vit_so150m2_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_so150m2_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3790: UserWarning: Overwriting vit_so150m2_patch16_reg1_gap_384 in registry with timm.models.vision_transformer.vit_so150m2_patch16_reg1_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3802: UserWarning: Overwriting vit_so150m2_patch16_reg1_gap_448 in registry with timm.models.vision_transformer.vit_so150m2_patch16_reg1_gap_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3814: UserWarning: Overwriting vit_intern300m_patch14_448 in registry with timm.models.vision_transformer.vit_intern300m_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3825: UserWarning: Overwriting aimv2_large_patch14_224 in registry with timm.models.vision_transformer.aimv2_large_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3839: UserWarning: Overwriting aimv2_huge_patch14_224 in registry with timm.models.vision_transformer.aimv2_huge_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3854: UserWarning: Overwriting aimv2_1b_patch14_224 in registry with timm.models.vision_transformer.aimv2_1b_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3868: UserWarning: Overwriting aimv2_3b_patch14_224 in registry with timm.models.vision_transformer.aimv2_3b_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3882: UserWarning: Overwriting aimv2_large_patch14_336 in registry with timm.models.vision_transformer.aimv2_large_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3896: UserWarning: Overwriting aimv2_huge_patch14_336 in registry with timm.models.vision_transformer.aimv2_huge_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3910: UserWarning: Overwriting aimv2_1b_patch14_336 in registry with timm.models.vision_transformer.aimv2_1b_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3924: UserWarning: Overwriting aimv2_3b_patch14_336 in registry with timm.models.vision_transformer.aimv2_3b_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3938: UserWarning: Overwriting aimv2_large_patch14_448 in registry with timm.models.vision_transformer.aimv2_large_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3952: UserWarning: Overwriting aimv2_huge_patch14_448 in registry with timm.models.vision_transformer.aimv2_huge_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3966: UserWarning: Overwriting aimv2_1b_patch14_448 in registry with timm.models.vision_transformer.aimv2_1b_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3980: UserWarning: Overwriting aimv2_3b_patch14_448 in registry with timm.models.vision_transformer.aimv2_3b_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:3994: UserWarning: Overwriting test_vit in registry with timm.models.vision_transformer.test_vit. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:4003: UserWarning: Overwriting test_vit2 in registry with timm.models.vision_transformer.test_vit2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:4014: UserWarning: Overwriting test_vit3 in registry with timm.models.vision_transformer.test_vit3. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\ascend\timm\models\vision_transformer.py:4025: UserWarning: Overwriting test_vit4 in registry with timm.models.vision_transformer.test_vit4. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+
+BENCH_PROBE {"file": "timm/models/vision_transformer.py", "entry": "Attention", "stage": "forward", "imported": true, "source_sha256": "2da33fec324bfe21ad9145d58ccf6a2c7a2d3f58786edc8aaf0761e0e255dbbc", "preloaded": ["timm"], "status": "pass", "shape": [2, 3, 8], "sum": 0.8381600826978683}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2417: UserWarning: Overwriting vit_tiny_patch16_224 in registry with timm.models.vision_transformer.vit_tiny_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2426: UserWarning: Overwriting vit_tiny_patch16_384 in registry with timm.models.vision_transformer.vit_tiny_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2435: UserWarning: Overwriting vit_small_patch32_224 in registry with timm.models.vision_transformer.vit_small_patch32_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2444: UserWarning: Overwriting vit_small_patch32_384 in registry with timm.models.vision_transformer.vit_small_patch32_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2453: UserWarning: Overwriting vit_small_patch16_224 in registry with timm.models.vision_transformer.vit_small_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2462: UserWarning: Overwriting vit_small_patch16_384 in registry with timm.models.vision_transformer.vit_small_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2471: UserWarning: Overwriting vit_small_patch8_224 in registry with timm.models.vision_transformer.vit_small_patch8_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2480: UserWarning: Overwriting vit_base_patch32_224 in registry with timm.models.vision_transformer.vit_base_patch32_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2490: UserWarning: Overwriting vit_base_patch32_384 in registry with timm.models.vision_transformer.vit_base_patch32_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2500: UserWarning: Overwriting vit_base_patch16_224 in registry with timm.models.vision_transformer.vit_base_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2510: UserWarning: Overwriting vit_base_patch16_384 in registry with timm.models.vision_transformer.vit_base_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2520: UserWarning: Overwriting vit_base_patch8_224 in registry with timm.models.vision_transformer.vit_base_patch8_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2530: UserWarning: Overwriting vit_large_patch32_224 in registry with timm.models.vision_transformer.vit_large_patch32_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2539: UserWarning: Overwriting vit_large_patch32_384 in registry with timm.models.vision_transformer.vit_large_patch32_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2549: UserWarning: Overwriting vit_large_patch16_224 in registry with timm.models.vision_transformer.vit_large_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2559: UserWarning: Overwriting vit_large_patch16_384 in registry with timm.models.vision_transformer.vit_large_patch16_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2569: UserWarning: Overwriting vit_large_patch14_224 in registry with timm.models.vision_transformer.vit_large_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2578: UserWarning: Overwriting vit_huge_patch14_224 in registry with timm.models.vision_transformer.vit_huge_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2587: UserWarning: Overwriting vit_giant_patch14_224 in registry with timm.models.vision_transformer.vit_giant_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2596: UserWarning: Overwriting vit_gigantic_patch14_224 in registry with timm.models.vision_transformer.vit_gigantic_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2606: UserWarning: Overwriting vit_base_patch16_224_miil in registry with timm.models.vision_transformer.vit_base_patch16_224_miil. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2617: UserWarning: Overwriting vit_medium_patch16_gap_240 in registry with timm.models.vision_transformer.vit_medium_patch16_gap_240. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2629: UserWarning: Overwriting vit_medium_patch16_gap_256 in registry with timm.models.vision_transformer.vit_medium_patch16_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2641: UserWarning: Overwriting vit_medium_patch16_gap_384 in registry with timm.models.vision_transformer.vit_medium_patch16_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2653: UserWarning: Overwriting vit_betwixt_patch16_gap_256 in registry with timm.models.vision_transformer.vit_betwixt_patch16_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2665: UserWarning: Overwriting vit_base_patch16_gap_224 in registry with timm.models.vision_transformer.vit_base_patch16_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2676: UserWarning: Overwriting vit_huge_patch14_gap_224 in registry with timm.models.vision_transformer.vit_huge_patch14_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2687: UserWarning: Overwriting vit_huge_patch16_gap_448 in registry with timm.models.vision_transformer.vit_huge_patch16_gap_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2698: UserWarning: Overwriting vit_giant_patch16_gap_224 in registry with timm.models.vision_transformer.vit_giant_patch16_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2710: UserWarning: Overwriting vit_xsmall_patch16_clip_224 in registry with timm.models.vision_transformer.vit_xsmall_patch16_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2719: UserWarning: Overwriting vit_medium_patch32_clip_224 in registry with timm.models.vision_transformer.vit_medium_patch32_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2729: UserWarning: Overwriting vit_medium_patch16_clip_224 in registry with timm.models.vision_transformer.vit_medium_patch16_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2738: UserWarning: Overwriting vit_betwixt_patch32_clip_224 in registry with timm.models.vision_transformer.vit_betwixt_patch32_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2748: UserWarning: Overwriting vit_base_patch32_clip_224 in registry with timm.models.vision_transformer.vit_base_patch32_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2759: UserWarning: Overwriting vit_base_patch32_clip_256 in registry with timm.models.vision_transformer.vit_base_patch32_clip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2770: UserWarning: Overwriting vit_base_patch32_clip_384 in registry with timm.models.vision_transformer.vit_base_patch32_clip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2781: UserWarning: Overwriting vit_base_patch32_clip_448 in registry with timm.models.vision_transformer.vit_base_patch32_clip_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2792: UserWarning: Overwriting vit_base_patch16_clip_224 in registry with timm.models.vision_transformer.vit_base_patch16_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2802: UserWarning: Overwriting vit_base_patch16_clip_384 in registry with timm.models.vision_transformer.vit_base_patch16_clip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2812: UserWarning: Overwriting vit_base_patch16_plus_clip_240 in registry with timm.models.vision_transformer.vit_base_patch16_plus_clip_240. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2822: UserWarning: Overwriting vit_large_patch14_clip_224 in registry with timm.models.vision_transformer.vit_large_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2832: UserWarning: Overwriting vit_large_patch14_clip_336 in registry with timm.models.vision_transformer.vit_large_patch14_clip_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2842: UserWarning: Overwriting vit_huge_patch14_clip_224 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2852: UserWarning: Overwriting vit_huge_patch14_clip_336 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2862: UserWarning: Overwriting vit_huge_patch14_clip_378 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2872: UserWarning: Overwriting vit_giant_patch14_clip_224 in registry with timm.models.vision_transformer.vit_giant_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2884: UserWarning: Overwriting vit_gigantic_patch14_clip_224 in registry with timm.models.vision_transformer.vit_gigantic_patch14_clip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2896: UserWarning: Overwriting vit_base_patch32_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_base_patch32_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2908: UserWarning: Overwriting vit_base_patch16_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_base_patch16_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2920: UserWarning: Overwriting vit_large_patch14_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_large_patch14_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2932: UserWarning: Overwriting vit_large_patch14_clip_quickgelu_336 in registry with timm.models.vision_transformer.vit_large_patch14_clip_quickgelu_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2944: UserWarning: Overwriting vit_huge_patch14_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2956: UserWarning: Overwriting vit_huge_patch14_clip_quickgelu_378 in registry with timm.models.vision_transformer.vit_huge_patch14_clip_quickgelu_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2968: UserWarning: Overwriting vit_gigantic_patch14_clip_quickgelu_224 in registry with timm.models.vision_transformer.vit_gigantic_patch14_clip_quickgelu_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2982: UserWarning: Overwriting vit_base_patch32_plus_256 in registry with timm.models.vision_transformer.vit_base_patch32_plus_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:2992: UserWarning: Overwriting vit_base_patch16_plus_240 in registry with timm.models.vision_transformer.vit_base_patch16_plus_240. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3002: UserWarning: Overwriting vit_base_patch16_rpn_224 in registry with timm.models.vision_transformer.vit_base_patch16_rpn_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3014: UserWarning: Overwriting vit_small_patch16_36x1_224 in registry with timm.models.vision_transformer.vit_small_patch16_36x1_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3026: UserWarning: Overwriting vit_small_patch16_18x2_224 in registry with timm.models.vision_transformer.vit_small_patch16_18x2_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3039: UserWarning: Overwriting vit_base_patch16_18x2_224 in registry with timm.models.vision_transformer.vit_base_patch16_18x2_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3051: UserWarning: Overwriting eva_large_patch14_196 in registry with timm.models.vision_transformer.eva_large_patch14_196. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3060: UserWarning: Overwriting eva_large_patch14_336 in registry with timm.models.vision_transformer.eva_large_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3068: UserWarning: Overwriting flexivit_small in registry with timm.models.vision_transformer.flexivit_small. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3077: UserWarning: Overwriting flexivit_base in registry with timm.models.vision_transformer.flexivit_base. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3086: UserWarning: Overwriting flexivit_large in registry with timm.models.vision_transformer.flexivit_large. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3095: UserWarning: Overwriting vit_base_patch16_xp_224 in registry with timm.models.vision_transformer.vit_base_patch16_xp_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3108: UserWarning: Overwriting vit_large_patch14_xp_224 in registry with timm.models.vision_transformer.vit_large_patch14_xp_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3121: UserWarning: Overwriting vit_huge_patch14_xp_224 in registry with timm.models.vision_transformer.vit_huge_patch14_xp_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3134: UserWarning: Overwriting vit_small_patch14_dinov2 in registry with timm.models.vision_transformer.vit_small_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3144: UserWarning: Overwriting vit_base_patch14_dinov2 in registry with timm.models.vision_transformer.vit_base_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3154: UserWarning: Overwriting vit_large_patch14_dinov2 in registry with timm.models.vision_transformer.vit_large_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3164: UserWarning: Overwriting vit_giant_patch14_dinov2 in registry with timm.models.vision_transformer.vit_giant_patch14_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3181: UserWarning: Overwriting vit_small_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_small_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3194: UserWarning: Overwriting vit_base_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_base_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3207: UserWarning: Overwriting vit_large_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_large_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3220: UserWarning: Overwriting vit_giant_patch14_reg4_dinov2 in registry with timm.models.vision_transformer.vit_giant_patch14_reg4_dinov2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3237: UserWarning: Overwriting vit_base_patch32_siglip_256 in registry with timm.models.vision_transformer.vit_base_patch32_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3248: UserWarning: Overwriting vit_base_patch16_siglip_224 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3258: UserWarning: Overwriting vit_base_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3268: UserWarning: Overwriting vit_base_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3278: UserWarning: Overwriting vit_base_patch16_siglip_512 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3288: UserWarning: Overwriting vit_large_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3298: UserWarning: Overwriting vit_large_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3308: UserWarning: Overwriting vit_large_patch16_siglip_512 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3319: UserWarning: Overwriting vit_so400m_patch14_siglip_224 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3329: UserWarning: Overwriting vit_so400m_patch14_siglip_378 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3340: UserWarning: Overwriting vit_so400m_patch14_siglip_384 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3350: UserWarning: Overwriting vit_so400m_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3361: UserWarning: Overwriting vit_so400m_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3372: UserWarning: Overwriting vit_so400m_patch16_siglip_512 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3383: UserWarning: Overwriting vit_giantopt_patch16_siglip_256 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3394: UserWarning: Overwriting vit_giantopt_patch16_siglip_384 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3405: UserWarning: Overwriting vit_base_patch32_siglip_gap_256 in registry with timm.models.vision_transformer.vit_base_patch32_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3416: UserWarning: Overwriting vit_base_patch16_siglip_gap_224 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3427: UserWarning: Overwriting vit_base_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3438: UserWarning: Overwriting vit_base_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3449: UserWarning: Overwriting vit_base_patch16_siglip_gap_512 in registry with timm.models.vision_transformer.vit_base_patch16_siglip_gap_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3460: UserWarning: Overwriting vit_large_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3471: UserWarning: Overwriting vit_large_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3482: UserWarning: Overwriting vit_large_patch16_siglip_gap_512 in registry with timm.models.vision_transformer.vit_large_patch16_siglip_gap_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3493: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_224 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3505: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_378 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_378. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3517: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_384 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3529: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_448 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3541: UserWarning: Overwriting vit_so400m_patch14_siglip_gap_896 in registry with timm.models.vision_transformer.vit_so400m_patch14_siglip_gap_896. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3553: UserWarning: Overwriting vit_so400m_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3565: UserWarning: Overwriting vit_so400m_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3576: UserWarning: Overwriting vit_so400m_patch16_siglip_gap_512 in registry with timm.models.vision_transformer.vit_so400m_patch16_siglip_gap_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3587: UserWarning: Overwriting vit_giantopt_patch16_siglip_gap_256 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3598: UserWarning: Overwriting vit_giantopt_patch16_siglip_gap_384 in registry with timm.models.vision_transformer.vit_giantopt_patch16_siglip_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3610: UserWarning: Overwriting vit_wee_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_wee_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3621: UserWarning: Overwriting vit_pwee_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_pwee_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3632: UserWarning: Overwriting vit_little_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_little_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3643: UserWarning: Overwriting vit_little_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_little_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3654: UserWarning: Overwriting vit_medium_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_medium_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3665: UserWarning: Overwriting vit_medium_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_medium_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3676: UserWarning: Overwriting vit_mediumd_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_mediumd_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3687: UserWarning: Overwriting vit_mediumd_patch16_reg4_gap_384 in registry with timm.models.vision_transformer.vit_mediumd_patch16_reg4_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3698: UserWarning: Overwriting vit_betwixt_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_betwixt_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3709: UserWarning: Overwriting vit_betwixt_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_betwixt_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3720: UserWarning: Overwriting vit_betwixt_patch16_reg4_gap_384 in registry with timm.models.vision_transformer.vit_betwixt_patch16_reg4_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3731: UserWarning: Overwriting vit_base_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_base_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3742: UserWarning: Overwriting vit_so150m_patch16_reg4_map_256 in registry with timm.models.vision_transformer.vit_so150m_patch16_reg4_map_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3754: UserWarning: Overwriting vit_so150m_patch16_reg4_gap_256 in registry with timm.models.vision_transformer.vit_so150m_patch16_reg4_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3766: UserWarning: Overwriting vit_so150m_patch16_reg4_gap_384 in registry with timm.models.vision_transformer.vit_so150m_patch16_reg4_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3778: UserWarning: Overwriting vit_so150m2_patch16_reg1_gap_256 in registry with timm.models.vision_transformer.vit_so150m2_patch16_reg1_gap_256. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3790: UserWarning: Overwriting vit_so150m2_patch16_reg1_gap_384 in registry with timm.models.vision_transformer.vit_so150m2_patch16_reg1_gap_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3802: UserWarning: Overwriting vit_so150m2_patch16_reg1_gap_448 in registry with timm.models.vision_transformer.vit_so150m2_patch16_reg1_gap_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3814: UserWarning: Overwriting vit_intern300m_patch14_448 in registry with timm.models.vision_transformer.vit_intern300m_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3825: UserWarning: Overwriting aimv2_large_patch14_224 in registry with timm.models.vision_transformer.aimv2_large_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3839: UserWarning: Overwriting aimv2_huge_patch14_224 in registry with timm.models.vision_transformer.aimv2_huge_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3854: UserWarning: Overwriting aimv2_1b_patch14_224 in registry with timm.models.vision_transformer.aimv2_1b_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3868: UserWarning: Overwriting aimv2_3b_patch14_224 in registry with timm.models.vision_transformer.aimv2_3b_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3882: UserWarning: Overwriting aimv2_large_patch14_336 in registry with timm.models.vision_transformer.aimv2_large_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3896: UserWarning: Overwriting aimv2_huge_patch14_336 in registry with timm.models.vision_transformer.aimv2_huge_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3910: UserWarning: Overwriting aimv2_1b_patch14_336 in registry with timm.models.vision_transformer.aimv2_1b_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3924: UserWarning: Overwriting aimv2_3b_patch14_336 in registry with timm.models.vision_transformer.aimv2_3b_patch14_336. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3938: UserWarning: Overwriting aimv2_large_patch14_448 in registry with timm.models.vision_transformer.aimv2_large_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3952: UserWarning: Overwriting aimv2_huge_patch14_448 in registry with timm.models.vision_transformer.aimv2_huge_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3966: UserWarning: Overwriting aimv2_1b_patch14_448 in registry with timm.models.vision_transformer.aimv2_1b_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3980: UserWarning: Overwriting aimv2_3b_patch14_448 in registry with timm.models.vision_transformer.aimv2_3b_patch14_448. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:3994: UserWarning: Overwriting test_vit in registry with timm.models.vision_transformer.test_vit. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:4003: UserWarning: Overwriting test_vit2 in registry with timm.models.vision_transformer.test_vit2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:4014: UserWarning: Overwriting test_vit3 in registry with timm.models.vision_transformer.test_vit3. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+D:\port-bench\benchmarks\checkouts\suite-fvaj4jcm\rocm\timm\models\vision_transformer.py:4025: UserWarning: Overwriting test_vit4 in registry with timm.models.vision_transformer.test_vit4. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model

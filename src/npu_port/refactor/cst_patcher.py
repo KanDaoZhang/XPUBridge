@@ -149,6 +149,8 @@ class _Transformer(cst.CSTTransformer):
                 raise ValueError("前缀改写需要字符串参数")
             return replace_prefix(updated, old, edit.target.strip("'\""))
         if mode == "rewrite_call":
+            if edit.rule.kind == "guard":
+                return cst.Name(edit.target, lpar=updated.lpar, rpar=updated.rpar)
             if edit.rule.kind == "method":
                 return updated.with_changes(
                     func=updated.func.with_changes(

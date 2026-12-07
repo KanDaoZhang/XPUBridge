@@ -1,0 +1,109 @@
+{
+  "name": "Segment-Anything",
+  "url": "https://github.com/facebookresearch/segment-anything.git",
+  "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+  "category": "多模态与视觉理解",
+  "paths": [
+    "segment_anything/modeling"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 1253,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.983,
+      "runtime": {
+        "file": "segment_anything/modeling/common.py",
+        "entry": "MLPBlock",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "59a53bfa5d0a4d446df7f2bb57d2e95808b130601592b934600fb663d256ce17",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": -3.8234054259955883,
+        "seconds": 7.471
+      }
+    },
+    "rocm": {
+      "lines": 1253,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.888,
+      "runtime": {
+        "file": "segment_anything/modeling/common.py",
+        "entry": "MLPBlock",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "59a53bfa5d0a4d446df7f2bb57d2e95808b130601592b934600fb663d256ce17",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": -3.8234054259955883,
+        "seconds": 7.421
+      }
+    }
+  },
+  "files": 7,
+  "checkout_seconds": 0.493,
+  "seconds": 19.391
+}
+BENCH_PROBE {"file": "segment_anything/modeling/common.py", "entry": "MLPBlock", "stage": "forward", "imported": true, "source_sha256": "59a53bfa5d0a4d446df7f2bb57d2e95808b130601592b934600fb663d256ce17", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": -3.8234054259955883}
+
+BENCH_PROBE {"file": "segment_anything/modeling/common.py", "entry": "MLPBlock", "stage": "forward", "imported": true, "source_sha256": "59a53bfa5d0a4d446df7f2bb57d2e95808b130601592b934600fb663d256ce17", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": -3.8234054259955883}

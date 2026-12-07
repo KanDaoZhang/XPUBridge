@@ -1,0 +1,112 @@
+{
+  "name": "vLLM",
+  "url": "https://github.com/vllm-project/vllm.git",
+  "commit": "ed6e9075d31e32c8548b480a47d1ffb77da1f54c",
+  "category": "推理引擎与量化",
+  "paths": [
+    "vllm/model_executor/models/llama.py",
+    "vllm/model_executor/layers/activation.py",
+    "vllm/model_executor/layers/logits_processor.py",
+    "vllm/model_executor/layers/fused_moe/moe_torch_iterative.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 1228,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 3,
+      "risks_after": 3,
+      "python_files": 4,
+      "ast_parsed": 4,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.97,
+      "runtime": {
+        "file": "vllm/model_executor/layers/fused_moe/moe_torch_iterative.py",
+        "entry": "fused_moe",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "1227e785c2f0e3a8c1d4324b6d7874e8b2a0dd4e784edfa4dd11fb0d9470a34f",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 40.96572181582451,
+        "seconds": 7.567
+      }
+    },
+    "rocm": {
+      "lines": 1228,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 3,
+      "risks_after": 3,
+      "python_files": 4,
+      "ast_parsed": 4,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.953,
+      "runtime": {
+        "file": "vllm/model_executor/layers/fused_moe/moe_torch_iterative.py",
+        "entry": "fused_moe",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "1227e785c2f0e3a8c1d4324b6d7874e8b2a0dd4e784edfa4dd11fb0d9470a34f",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 40.96572181582451,
+        "seconds": 7.627
+      }
+    }
+  },
+  "files": 4,
+  "checkout_seconds": 0.945,
+  "seconds": 20.192
+}
+BENCH_PROBE {"file": "vllm/model_executor/layers/fused_moe/moe_torch_iterative.py", "entry": "fused_moe", "stage": "forward", "imported": true, "source_sha256": "1227e785c2f0e3a8c1d4324b6d7874e8b2a0dd4e784edfa4dd11fb0d9470a34f", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 40.96572181582451}
+
+BENCH_PROBE {"file": "vllm/model_executor/layers/fused_moe/moe_torch_iterative.py", "entry": "fused_moe", "stage": "forward", "imported": true, "source_sha256": "1227e785c2f0e3a8c1d4324b6d7874e8b2a0dd4e784edfa4dd11fb0d9470a34f", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 40.96572181582451}

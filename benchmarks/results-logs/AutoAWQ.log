@@ -1,0 +1,109 @@
+{
+  "name": "AutoAWQ",
+  "url": "https://github.com/casper-hansen/AutoAWQ.git",
+  "commit": "88e4c76b20755db275574e6a03c83c84ba3bece5",
+  "category": "推理引擎与量化",
+  "paths": [
+    "awq/modules"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 3345,
+      "before": {
+        "L1": 1,
+        "L2": 0,
+        "L3": 3
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 20,
+      "ast_parsed": 20,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 11.795,
+      "runtime": {
+        "file": "awq/modules/act.py",
+        "entry": "ScaledActivation",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "699f786ded8e1c8b24b7ff6e838513459cac931d480714910da73929d938358a",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 18.01476540416479,
+        "seconds": 8.501
+      }
+    },
+    "rocm": {
+      "lines": 3345,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 20,
+      "ast_parsed": 20,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 5.521,
+      "runtime": {
+        "file": "awq/modules/act.py",
+        "entry": "ScaledActivation",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "699f786ded8e1c8b24b7ff6e838513459cac931d480714910da73929d938358a",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 18.01476540416479,
+        "seconds": 7.63
+      }
+    }
+  },
+  "files": 20,
+  "checkout_seconds": 0.454,
+  "seconds": 34.064
+}
+BENCH_PROBE {"file": "awq/modules/act.py", "entry": "ScaledActivation", "stage": "forward", "imported": true, "source_sha256": "699f786ded8e1c8b24b7ff6e838513459cac931d480714910da73929d938358a", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 18.01476540416479}
+
+BENCH_PROBE {"file": "awq/modules/act.py", "entry": "ScaledActivation", "stage": "forward", "imported": true, "source_sha256": "699f786ded8e1c8b24b7ff6e838513459cac931d480714910da73929d938358a", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 18.01476540416479}

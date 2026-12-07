@@ -1,0 +1,115 @@
+{
+  "name": "diffusers",
+  "url": "https://github.com/huggingface/diffusers.git",
+  "commit": "560fb5f4d65b8593c13e4be50a59b1fd9c2d9992",
+  "category": "Diffusion 与视觉生成",
+  "paths": [
+    "src/diffusers/pipelines/ddpm",
+    "src/diffusers/pipelines/ddim",
+    "src/diffusers/pipelines/dit"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 576,
+      "before": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 6,
+      "ast_parsed": 6,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 0.762,
+      "runtime": {
+        "file": "src/diffusers/pipelines/ddpm/pipeline_ddpm.py",
+        "entry": "DDPMPipeline",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "3f8fadf12bd05a3c04bbb7b044cf2dc077c3ec9ec3a0542ddd5d8f89497e0fea",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          1,
+          8,
+          8,
+          3
+        ],
+        "sum": 87.24361363053322,
+        "seconds": 14.103
+      }
+    },
+    "rocm": {
+      "lines": 576,
+      "before": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 6,
+      "ast_parsed": 6,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 0.703,
+      "runtime": {
+        "file": "src/diffusers/pipelines/ddpm/pipeline_ddpm.py",
+        "entry": "DDPMPipeline",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "3f8fadf12bd05a3c04bbb7b044cf2dc077c3ec9ec3a0542ddd5d8f89497e0fea",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          1,
+          8,
+          8,
+          3
+        ],
+        "sum": 87.24361363053322,
+        "seconds": 14.383
+      }
+    }
+  },
+  "files": 6,
+  "checkout_seconds": 0.884,
+  "seconds": 30.974
+}
+BENCH_PROBE {"file": "src/diffusers/pipelines/ddpm/pipeline_ddpm.py", "entry": "DDPMPipeline", "stage": "forward", "imported": true, "source_sha256": "3f8fadf12bd05a3c04bbb7b044cf2dc077c3ec9ec3a0542ddd5d8f89497e0fea", "preloaded": [], "status": "pass", "shape": [1, 8, 8, 3], "sum": 87.24361363053322}
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 121.83it/s]
+
+BENCH_PROBE {"file": "src/diffusers/pipelines/ddpm/pipeline_ddpm.py", "entry": "DDPMPipeline", "stage": "forward", "imported": true, "source_sha256": "3f8fadf12bd05a3c04bbb7b044cf2dc077c3ec9ec3a0542ddd5d8f89497e0fea", "preloaded": [], "status": "pass", "shape": [1, 8, 8, 3], "sum": 87.24361363053322}
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 129.34it/s]

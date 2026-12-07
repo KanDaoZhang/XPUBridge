@@ -1,0 +1,122 @@
+{
+  "name": "GroundingDINO",
+  "url": "https://github.com/IDEA-Research/GroundingDINO.git",
+  "commit": "856dde20aee659246248e20734ef9ba5214f5e44",
+  "category": "多模态与视觉理解",
+  "paths": [
+    "groundingdino/models/GroundingDINO/backbone",
+    "groundingdino/models/GroundingDINO/fuse_modules.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 1507,
+      "before": {
+        "L1": 0,
+        "L2": 1,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 1.0,
+      "risks_before": 4,
+      "risks_after": 3,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 9.652,
+      "runtime": {
+        "file": "groundingdino/models/GroundingDINO/fuse_modules.py",
+        "entry": "BiMultiHeadAttention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "0e9814234780744ab1041e0a611e454ff0b8f3fb81578599e522e2ef3f45f3b1",
+        "preloaded": [
+          "timm"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": -22.478947281837463,
+        "seconds": 9.254
+      }
+    },
+    "rocm": {
+      "lines": 1507,
+      "before": {
+        "L1": 0,
+        "L2": 1,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 1.0,
+      "risks_before": 4,
+      "risks_after": 3,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 9.752,
+      "runtime": {
+        "file": "groundingdino/models/GroundingDINO/fuse_modules.py",
+        "entry": "BiMultiHeadAttention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "0e9814234780744ab1041e0a611e454ff0b8f3fb81578599e522e2ef3f45f3b1",
+        "preloaded": [
+          "timm"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": -22.478947281837463,
+        "seconds": 9.963
+      }
+    }
+  },
+  "files": 5,
+  "checkout_seconds": 0.711,
+  "seconds": 39.465
+}
+BENCH_PROBE {"file": "groundingdino/models/GroundingDINO/fuse_modules.py", "entry": "BiMultiHeadAttention", "stage": "forward", "imported": true, "source_sha256": "0e9814234780744ab1041e0a611e454ff0b8f3fb81578599e522e2ef3f45f3b1", "preloaded": ["timm"], "status": "pass", "shape": [2, 3, 8], "sum": -22.478947281837463}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+D:\port-bench\.venv\Lib\site-packages\timm\models\layers\__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+BENCH_PROBE {"file": "groundingdino/models/GroundingDINO/fuse_modules.py", "entry": "BiMultiHeadAttention", "stage": "forward", "imported": true, "source_sha256": "0e9814234780744ab1041e0a611e454ff0b8f3fb81578599e522e2ef3f45f3b1", "preloaded": ["timm"], "status": "pass", "shape": [2, 3, 8], "sum": -22.478947281837463}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+D:\port-bench\.venv\Lib\site-packages\timm\models\layers\__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)

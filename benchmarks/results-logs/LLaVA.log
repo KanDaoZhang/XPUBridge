@@ -1,0 +1,110 @@
+{
+  "name": "LLaVA",
+  "url": "https://github.com/haotian-liu/LLaVA.git",
+  "commit": "c121f0432da27facab705978f83c4ada465e46fd",
+  "category": "多模态与视觉理解",
+  "paths": [
+    "llava/model/multimodal_projector",
+    "llava/model/llava_arch.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 419,
+      "before": {
+        "L1": 0,
+        "L2": 10,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 10,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 2,
+      "ast_parsed": 2,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 0.892,
+      "runtime": {
+        "file": "llava/model/multimodal_projector/builder.py",
+        "entry": "SimpleResBlock",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "19f127682ffad6a7bb71a35fc7a463dbb3eb76594180ba54931bee02331a0bd9",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.23931482434272766,
+        "seconds": 7.585
+      }
+    },
+    "rocm": {
+      "lines": 419,
+      "before": {
+        "L1": 0,
+        "L2": 10,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 10,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 2,
+      "ast_parsed": 2,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.089,
+      "runtime": {
+        "file": "llava/model/multimodal_projector/builder.py",
+        "entry": "SimpleResBlock",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "19f127682ffad6a7bb71a35fc7a463dbb3eb76594180ba54931bee02331a0bd9",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.23931482434272766,
+        "seconds": 7.812
+      }
+    }
+  },
+  "files": 2,
+  "checkout_seconds": 0.755,
+  "seconds": 18.255
+}
+BENCH_PROBE {"file": "llava/model/multimodal_projector/builder.py", "entry": "SimpleResBlock", "stage": "forward", "imported": true, "source_sha256": "19f127682ffad6a7bb71a35fc7a463dbb3eb76594180ba54931bee02331a0bd9", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 0.23931482434272766}
+
+BENCH_PROBE {"file": "llava/model/multimodal_projector/builder.py", "entry": "SimpleResBlock", "stage": "forward", "imported": true, "source_sha256": "19f127682ffad6a7bb71a35fc7a463dbb3eb76594180ba54931bee02331a0bd9", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 0.23931482434272766}

@@ -320,7 +320,9 @@ def main(argv=None):
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     md = markdown(report)
-    (args.output_dir / "benchmark_report.md").write_text(md, encoding="utf-8")
+    # The cross-repository suite owns BENCHMARK_REPORT.md on case-insensitive filesystems.
+    filename = "legacy_benchmark_report.md" if args.output_dir.resolve() == HERE else "benchmark_report.md"
+    (args.output_dir / filename).write_text(md, encoding="utf-8")
     print(md)
     return int(any(row["status"] != "PASS" for row in report["targets"]))
 

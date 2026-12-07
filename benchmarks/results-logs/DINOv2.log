@@ -1,0 +1,113 @@
+{
+  "name": "DINOv2",
+  "url": "https://github.com/facebookresearch/dinov2.git",
+  "commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "category": "多模态与视觉理解",
+  "paths": [
+    "dinov2/layers"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 781,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 9,
+      "ast_parsed": 9,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.456,
+      "runtime": {
+        "file": "dinov2/layers/attention.py",
+        "entry": "Attention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.8381600826978683,
+        "seconds": 7.461
+      }
+    },
+    "rocm": {
+      "lines": 781,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 9,
+      "ast_parsed": 9,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.486,
+      "runtime": {
+        "file": "dinov2/layers/attention.py",
+        "entry": "Attention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.8381600826978683,
+        "seconds": 7.624
+      }
+    }
+  },
+  "files": 9,
+  "checkout_seconds": 0.621,
+  "seconds": 18.778
+}
+BENCH_PROBE {"file": "dinov2/layers/attention.py", "entry": "Attention", "stage": "forward", "imported": true, "source_sha256": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 0.8381600826978683}
+D:\port-bench\benchmarks\checkouts\suite-mxr4blsu\ascend\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+
+BENCH_PROBE {"file": "dinov2/layers/attention.py", "entry": "Attention", "stage": "forward", "imported": true, "source_sha256": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 0.8381600826978683}
+D:\port-bench\benchmarks\checkouts\suite-mxr4blsu\rocm\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")

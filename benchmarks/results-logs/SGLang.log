@@ -1,0 +1,111 @@
+{
+  "name": "SGLang",
+  "url": "https://github.com/sgl-project/sglang.git",
+  "commit": "6aaeb84872f096df1b4ed78cbe6ba5ef8435f5ed",
+  "category": "推理引擎与量化",
+  "paths": [
+    "python/sglang/srt/models/llama.py",
+    "python/sglang/srt/layers/pooler.py",
+    "python/sglang/srt/sampling/custom_logit_processor.py",
+    "python/sglang/srt/sampling/penaltylib/orchestrator.py",
+    "python/sglang/srt/sampling/penaltylib/frequency_penalty.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 951,
+      "before": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 3.871,
+      "runtime": {
+        "file": "python/sglang/srt/sampling/penaltylib/frequency_penalty.py",
+        "entry": "BatchedFrequencyPenalizer.apply",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "2e8737aa325392c35ce6cf8357b4191e382aa28e69c64efe9d9cf1c32843dad4",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          8
+        ],
+        "sum": 3.944704554975033,
+        "seconds": 7.706
+      }
+    },
+    "rocm": {
+      "lines": 951,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.378,
+      "runtime": {
+        "file": "python/sglang/srt/sampling/penaltylib/frequency_penalty.py",
+        "entry": "BatchedFrequencyPenalizer.apply",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "2e8737aa325392c35ce6cf8357b4191e382aa28e69c64efe9d9cf1c32843dad4",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          8
+        ],
+        "sum": 3.944704554975033,
+        "seconds": 8.787
+      }
+    }
+  },
+  "files": 5,
+  "checkout_seconds": 0.67,
+  "seconds": 22.545
+}
+BENCH_PROBE {"file": "python/sglang/srt/sampling/penaltylib/frequency_penalty.py", "entry": "BatchedFrequencyPenalizer.apply", "stage": "forward", "imported": true, "source_sha256": "2e8737aa325392c35ce6cf8357b4191e382aa28e69c64efe9d9cf1c32843dad4", "preloaded": [], "status": "pass", "shape": [2, 8], "sum": 3.944704554975033}
+
+BENCH_PROBE {"file": "python/sglang/srt/sampling/penaltylib/frequency_penalty.py", "entry": "BatchedFrequencyPenalizer.apply", "stage": "forward", "imported": true, "source_sha256": "2e8737aa325392c35ce6cf8357b4191e382aa28e69c64efe9d9cf1c32843dad4", "preloaded": [], "status": "pass", "shape": [2, 8], "sum": 3.944704554975033}

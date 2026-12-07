@@ -1,0 +1,118 @@
+{
+  "name": "DiT",
+  "url": "https://github.com/facebookresearch/DiT.git",
+  "commit": "ed81ce2229091fd4ecc9a223645f95cf379d582b",
+  "category": "Diffusion 与视觉生成",
+  "paths": [
+    "models.py",
+    "diffusion/gaussian_diffusion.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 1243,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 2,
+      "ast_parsed": 2,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.966,
+      "runtime": {
+        "file": "models.py",
+        "entry": "DiTBlock",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca",
+        "preloaded": [
+          "timm"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 1.163996372371912,
+        "seconds": 10.128
+      }
+    },
+    "rocm": {
+      "lines": 1243,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 2,
+      "ast_parsed": 2,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 2.062,
+      "runtime": {
+        "file": "models.py",
+        "entry": "DiTBlock",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca",
+        "preloaded": [
+          "timm"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 1.163996372371912,
+        "seconds": 9.449
+      }
+    }
+  },
+  "files": 2,
+  "checkout_seconds": 0.979,
+  "seconds": 24.698
+}
+BENCH_PROBE {"file": "models.py", "entry": "DiTBlock", "stage": "forward", "imported": true, "source_sha256": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca", "preloaded": ["timm"], "status": "pass", "shape": [2, 3, 8], "sum": 1.163996372371912}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+
+BENCH_PROBE {"file": "models.py", "entry": "DiTBlock", "stage": "forward", "imported": true, "source_sha256": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca", "preloaded": ["timm"], "status": "pass", "shape": [2, 3, 8], "sum": 1.163996372371912}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(

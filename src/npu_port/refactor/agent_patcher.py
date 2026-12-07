@@ -362,7 +362,7 @@ def agent_fix(
         "mode": "apply" if apply else "dry-run",
         "files": [],
     }
-    previews = {}
+    previews: dict[str, bytes] = {}
     for relative, findings in sorted(groups.items()):
         row: dict[str, Any] = {"path": relative, "scopes": [], "status": "SKIPPED"}
         result["files"].append(row)

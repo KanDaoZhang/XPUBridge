@@ -1,0 +1,19 @@
+services:
+  console:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "127.0.0.1:${PORT_WEB_PORT:-8000}:8000"
+    volumes:
+      - console-data:/var/lib/npu-port
+      - "${PORT_SOURCE_ROOT:-./tests/fixtures}:/projects:ro"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  console-data:

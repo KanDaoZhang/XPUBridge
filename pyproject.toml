@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "npu-port"
-version = "0.4.0"
+version = "0.6.0"
 description = "Static diagnosis, LibCST migration patches and CPU verification for Ascend and ROCm PyTorch projects"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,24 +20,25 @@ npu-port = "npu_port.cli:cli"
 
 [project.optional-dependencies]
 verify = ["torch>=2.4", "pytest>=7.4"]
-dev = ["ruff>=0.11", "mypy>=1.12", "types-PyYAML", "build>=1.2", "pytest>=7.4", "pytest-cov>=7", "coverage>=7.10.6"]
+web = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "python-multipart>=0.0.20,<1", "reportlab>=4.2,<5"]
+dev = ["httpx>=0.27,<1", "yamllint>=1.35", "twine>=6", "ruff>=0.11", "mypy>=1.12", "types-PyYAML", "build>=1.2", "pytest>=7.4", "pytest-cov>=7", "coverage>=7.10.6"]
 
 [tool.setuptools]
-packages = ["npu_port", "npu_port.scanner", "npu_port.analyzer", "npu_port.refactor", "npu_port.mock_npu", "npu_port.kb"]
-package-dir = {"" = "src", "npu_port.kb" = "kb"}
+packages = ["npu_port", "npu_port.scanner", "npu_port.analyzer", "npu_port.refactor", "npu_port.mock_npu", "npu_port.kb", "npu_port.ci", "npu_port.ci.github", "npu_port.ci.gitlab"]
+package-dir = {"" = "src", "npu_port.kb" = "kb", "npu_port.ci.github" = "integrations/github-action", "npu_port.ci.gitlab" = "integrations/gitlab-ci"}
 
 [tool.setuptools.package-data]
 "npu_port.kb" = ["*.yaml"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+testpaths = ["tests", "benchmarks/tests", "integrations/tests", "web/backend/tests"]
+pythonpath = ["src", "."]
 
 
 [tool.ruff]
 target-version = "py310"
 line-length = 110
-extend-exclude = ["benchmarks/checkouts", "tests/fixtures", "dist", "build"]
+extend-exclude = ["benchmarks/checkouts", "tests/fixtures", "dist", "build", ".npu-port-web", "node_modules"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]

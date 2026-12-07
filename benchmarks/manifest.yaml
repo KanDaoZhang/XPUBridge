@@ -1,0 +1,232 @@
+targets:
+- name: nanoGPT
+  url: https://github.com/karpathy/nanoGPT.git
+  commit: 3adf61e154c3fe3fca428ad6bc3818b27a3b8291
+  category: LLM 训练与微调
+  paths:
+  - model.py
+  - train.py
+- name: LitGPT
+  url: https://github.com/Lightning-AI/litgpt.git
+  commit: c50b5746248fd3a2633a076de44c2faf5c434601
+  category: LLM 训练与微调
+  paths:
+  - litgpt/model.py
+  - litgpt/config.py
+  - litgpt/utils.py
+  - litgpt/scripts/convert_hf_checkpoint.py
+- name: Torchtitan
+  url: https://github.com/pytorch/torchtitan.git
+  commit: f7084fc78567f865d0c411f2c7b9bbbef6b155ac
+  category: LLM 训练与微调
+  paths:
+  - torchtitan/models/llama3/model
+  - torchtitan/models/attention.py
+  - torchtitan/tools/utils.py
+  - torchtitan/tools/logging.py
+- name: LLaMA-Factory
+  url: https://github.com/hiyouga/LLaMA-Factory.git
+  commit: ca75f1edf3cb50343ed1c98605141c3e22075b5f
+  category: LLM 训练与微调
+  paths:
+  - src/llamafactory/model/model_utils
+  - src/llamafactory/extras/logging.py
+  - src/llamafactory/extras/constants.py
+  - src/llamafactory/extras/packages.py
+- name: PEFT
+  url: https://github.com/huggingface/peft.git
+  commit: de88c703065fdd3a05521da1054c0463d16ea33c
+  category: LLM 训练与微调
+  paths:
+  - src/peft/tuners/lora
+  - src/peft/tuners/prefix_tuning/model.py
+- name: Unsloth
+  url: https://github.com/unslothai/unsloth.git
+  commit: 923e2ed5f35eb745930f880899a8b21ba554e82e
+  category: LLM 训练与微调
+  paths:
+  - unsloth/models/llama.py
+  - unsloth/kernels/rms_layernorm.py
+  - unsloth/models/diffusion_loss.py
+- name: diffusers
+  url: https://github.com/huggingface/diffusers.git
+  commit: 560fb5f4d65b8593c13e4be50a59b1fd9c2d9992
+  category: Diffusion 与视觉生成
+  paths:
+  - src/diffusers/pipelines/ddpm
+  - src/diffusers/pipelines/ddim
+  - src/diffusers/pipelines/dit
+- name: generative-models
+  url: https://github.com/Stability-AI/generative-models.git
+  commit: e8cd657656fa5d61688191730d0e03242bf4ed44
+  category: Diffusion 与视觉生成
+  paths:
+  - sgm/modules/diffusionmodules
+- name: DiT
+  url: https://github.com/facebookresearch/DiT.git
+  commit: ed81ce2229091fd4ecc9a223645f95cf379d582b
+  category: Diffusion 与视觉生成
+  paths:
+  - models.py
+  - diffusion/gaussian_diffusion.py
+- name: ControlNet
+  url: https://github.com/lllyasviel/ControlNet.git
+  commit: ed85cd1e25a5ed592f7d8178495b4483de0331bf
+  category: Diffusion 与视觉生成
+  paths:
+  - cldm
+  - ldm/modules/diffusionmodules/util.py
+  - ldm/models/diffusion/sampling_util.py
+- name: ComfyUI
+  url: https://github.com/comfyanonymous/ComfyUI.git
+  commit: 9aac21f894a122ddb8d825c57ad61c0db5e630db
+  category: Diffusion 与视觉生成
+  paths:
+  - nodes.py
+  - comfy_extras/nodes_latent.py
+  - comfy_extras/nodes_post_processing.py
+  - comfy_extras/nodes_align_your_steps.py
+- name: PixArt-alpha
+  url: https://github.com/PixArt-alpha/PixArt-alpha.git
+  commit: cac2fd3b4544cf7620d8fbbf8b19d97ffcb85892
+  category: Diffusion 与视觉生成
+  paths:
+  - diffusion/model/nets
+  - diffusion/dpm_solver.py
+  - diffusion/model/dpm_solver.py
+- name: BLIP
+  url: https://github.com/salesforce/BLIP.git
+  commit: 056a169437371659074aa2732649d5de3bffb4a8
+  category: 多模态与视觉理解
+  paths:
+  - models
+- name: LLaVA
+  url: https://github.com/haotian-liu/LLaVA.git
+  commit: c121f0432da27facab705978f83c4ada465e46fd
+  category: 多模态与视觉理解
+  paths:
+  - llava/model/multimodal_projector
+  - llava/model/llava_arch.py
+- name: Qwen2-VL
+  url: https://github.com/QwenLM/Qwen2-VL.git
+  commit: 96588727e44c78b25ba03ea03b8e12f7e64fd0da
+  category: 多模态与视觉理解
+  paths:
+  - evaluation/RealWorldQA/run_realworldqa.py
+  - qwen-vl-utils/src/qwen_vl_utils
+- name: Segment-Anything
+  url: https://github.com/facebookresearch/segment-anything.git
+  commit: dca509fe793f601edb92606367a655c15ac00fdf
+  category: 多模态与视觉理解
+  paths:
+  - segment_anything/modeling
+- name: GroundingDINO
+  url: https://github.com/IDEA-Research/GroundingDINO.git
+  commit: 856dde20aee659246248e20734ef9ba5214f5e44
+  category: 多模态与视觉理解
+  paths:
+  - groundingdino/models/GroundingDINO/backbone
+  - groundingdino/models/GroundingDINO/fuse_modules.py
+- name: DINOv2
+  url: https://github.com/facebookresearch/dinov2.git
+  commit: 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+  category: 多模态与视觉理解
+  paths:
+  - dinov2/layers
+- name: vLLM
+  url: https://github.com/vllm-project/vllm.git
+  commit: ed6e9075d31e32c8548b480a47d1ffb77da1f54c
+  category: 推理引擎与量化
+  paths:
+  - vllm/model_executor/models/llama.py
+  - vllm/model_executor/layers/activation.py
+  - vllm/model_executor/layers/logits_processor.py
+  - vllm/model_executor/layers/fused_moe/moe_torch_iterative.py
+- name: SGLang
+  url: https://github.com/sgl-project/sglang.git
+  commit: 6aaeb84872f096df1b4ed78cbe6ba5ef8435f5ed
+  category: 推理引擎与量化
+  paths:
+  - python/sglang/srt/models/llama.py
+  - python/sglang/srt/layers/pooler.py
+  - python/sglang/srt/sampling/custom_logit_processor.py
+  - python/sglang/srt/sampling/penaltylib/orchestrator.py
+  - python/sglang/srt/sampling/penaltylib/frequency_penalty.py
+- name: AutoAWQ
+  url: https://github.com/casper-hansen/AutoAWQ.git
+  commit: 88e4c76b20755db275574e6a03c83c84ba3bece5
+  category: 推理引擎与量化
+  paths:
+  - awq/modules
+- name: AutoGPTQ
+  url: https://github.com/AutoGPTQ/AutoGPTQ.git
+  commit: 9f7d37072917ab3a7545835f23e808294a542153
+  category: 推理引擎与量化
+  paths:
+  - auto_gptq/quantization
+  - auto_gptq/nn_modules/qlinear/qlinear_cuda.py
+- name: ExLlamaV2
+  url: https://github.com/turboderp-org/exllamav2.git
+  commit: 7dc12af3a81f34ac3f27cd7602ed539b638933ca
+  category: 推理引擎与量化
+  paths:
+  - exllamav2/rmsnorm.py
+  - exllamav2/attn.py
+  - exllamav2/rope.py
+  - exllamav2/pos_embedding.py
+- name: MLC-LLM
+  url: https://github.com/mlc-ai/mlc-llm.git
+  commit: ca6274826acda36fc87c9f40218a8819318ff6bb
+  category: 推理引擎与量化
+  paths:
+  - python/mlc_llm/model/llama
+  - python/mlc_llm/op/attention.py
+  - python/mlc_llm/model/model_utils.py
+- name: CleanRL
+  url: https://github.com/vwxyzjn/cleanrl.git
+  commit: fe8d8a03c41a7ef5b523e2e354bd01c363e786bb
+  category: 科学计算与强化学习
+  paths:
+  - cleanrl/ppo.py
+  - cleanrl/ppo_continuous_action.py
+  - cleanrl/ppo_atari.py
+- name: Stable-Baselines3
+  url: https://github.com/DLR-RM/stable-baselines3.git
+  commit: ee8a77defb0ea8c02d3f1096ea24aa3556452030
+  category: 科学计算与强化学习
+  paths:
+  - stable_baselines3/common/torch_layers.py
+  - stable_baselines3/common/utils.py
+  - stable_baselines3/common/policies.py
+  - stable_baselines3/ppo
+- name: OpenFold
+  url: https://github.com/aqlaboratory/openfold.git
+  commit: be2ec1841f16c966c65ae0e7599ebbadc725757d
+  category: 科学计算与强化学习
+  paths:
+  - openfold/model/primitives.py
+  - openfold/model/dropout.py
+- name: PyTorch-Geometric
+  url: https://github.com/pyg-team/pytorch_geometric.git
+  commit: 7ca40d635c4757f53ec2a1260e4a9e6505f8ad49
+  category: 科学计算与强化学习
+  paths:
+  - examples/jit
+  - examples/gcn.py
+  - examples/gat.py
+  - examples/multi_gpu/distributed_sampling.py
+- name: Fairseq2
+  url: https://github.com/facebookresearch/fairseq2.git
+  commit: bcd839136f82d03efe22a3a6be941fa3ccb909a2
+  category: 科学计算与强化学习
+  paths:
+  - src/fairseq2/nn/transformer
+  - src/fairseq2/nn/functional.py
+- name: Timm
+  url: https://github.com/huggingface/pytorch-image-models.git
+  commit: e44f14d7d2f557b9f3add82ee4f1ed2beefbb30d
+  category: 科学计算与强化学习
+  paths:
+  - timm/models/vision_transformer.py
+  - timm/layers/mlp.py
+  - timm/layers/drop.py

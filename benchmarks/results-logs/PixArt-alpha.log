@@ -1,0 +1,111 @@
+{
+  "name": "PixArt-alpha",
+  "url": "https://github.com/PixArt-alpha/PixArt-alpha.git",
+  "commit": "cac2fd3b4544cf7620d8fbbf8b19d97ffcb85892",
+  "category": "Diffusion 与视觉生成",
+  "paths": [
+    "diffusion/model/nets",
+    "diffusion/dpm_solver.py",
+    "diffusion/model/dpm_solver.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 2531,
+      "before": {
+        "L1": 4,
+        "L2": 8,
+        "L3": 1
+      },
+      "after": {
+        "L1": 0,
+        "L2": 6,
+        "L3": 1
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.25,
+      "risks_before": 5,
+      "risks_after": 3,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 3,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 25.01,
+      "runtime": {
+        "file": "diffusion/model/dpm_solver.py",
+        "entry": "NoiseScheduleVP.marginal_std",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "fc68c39e8341ae226cb04bc47f48026c6ca14f7667b9bf962cdb3cb295337c53",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2
+        ],
+        "sum": 1.6498138308525085,
+        "seconds": 7.481
+      }
+    },
+    "rocm": {
+      "lines": 2531,
+      "before": {
+        "L1": 1,
+        "L2": 8,
+        "L3": 1
+      },
+      "after": {
+        "L1": 0,
+        "L2": 6,
+        "L3": 1
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.25,
+      "risks_before": 5,
+      "risks_after": 3,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 3,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 24.39,
+      "runtime": {
+        "file": "diffusion/model/dpm_solver.py",
+        "entry": "NoiseScheduleVP.marginal_std",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "fc68c39e8341ae226cb04bc47f48026c6ca14f7667b9bf962cdb3cb295337c53",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2
+        ],
+        "sum": 1.6498138308525085,
+        "seconds": 7.609
+      }
+    }
+  },
+  "files": 7,
+  "checkout_seconds": 0.892,
+  "seconds": 65.516
+}
+BENCH_PROBE {"file": "diffusion/model/dpm_solver.py", "entry": "NoiseScheduleVP.marginal_std", "stage": "forward", "imported": true, "source_sha256": "fc68c39e8341ae226cb04bc47f48026c6ca14f7667b9bf962cdb3cb295337c53", "preloaded": [], "status": "pass", "shape": [2], "sum": 1.6498138308525085}
+D:\port-bench\benchmarks\checkouts\suite-5yrfofyx\ascend\diffusion\model\dpm_solver.py:52: SyntaxWarning: invalid escape sequence '\h'
+  The `alphas_cumprod` is the \hat{alpha_n} arrays in the notations of DDPM. Specifically, DDPMs assume that
+
+BENCH_PROBE {"file": "diffusion/model/dpm_solver.py", "entry": "NoiseScheduleVP.marginal_std", "stage": "forward", "imported": true, "source_sha256": "fc68c39e8341ae226cb04bc47f48026c6ca14f7667b9bf962cdb3cb295337c53", "preloaded": [], "status": "pass", "shape": [2], "sum": 1.6498138308525085}
+D:\port-bench\benchmarks\checkouts\suite-5yrfofyx\rocm\diffusion\model\dpm_solver.py:52: SyntaxWarning: invalid escape sequence '\h'
+  The `alphas_cumprod` is the \hat{alpha_n} arrays in the notations of DDPM. Specifically, DDPMs assume that

@@ -1,0 +1,112 @@
+{
+  "name": "LitGPT",
+  "url": "https://github.com/Lightning-AI/litgpt.git",
+  "commit": "c50b5746248fd3a2633a076de44c2faf5c434601",
+  "category": "LLM 训练与微调",
+  "paths": [
+    "litgpt/model.py",
+    "litgpt/config.py",
+    "litgpt/utils.py",
+    "litgpt/scripts/convert_hf_checkpoint.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 5042,
+      "before": {
+        "L1": 5,
+        "L2": 6,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 6,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 3,
+      "risks_after": 3,
+      "python_files": 4,
+      "ast_parsed": 4,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 16.62,
+      "runtime": {
+        "file": "litgpt/model.py",
+        "entry": "RMSNorm",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "7a8e458db67aeba643145094552b744815458f64997b103a486740468a88c305",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 3.608720116317272,
+        "seconds": 16.096
+      }
+    },
+    "rocm": {
+      "lines": 5042,
+      "before": {
+        "L1": 0,
+        "L2": 5,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 5,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 3,
+      "risks_after": 3,
+      "python_files": 4,
+      "ast_parsed": 4,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 7.45,
+      "runtime": {
+        "file": "litgpt/model.py",
+        "entry": "RMSNorm",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "7a8e458db67aeba643145094552b744815458f64997b103a486740468a88c305",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 3.608720116317272,
+        "seconds": 16.103
+      }
+    }
+  },
+  "files": 4,
+  "checkout_seconds": 1.132,
+  "seconds": 57.54
+}
+BENCH_PROBE {"file": "litgpt/model.py", "entry": "RMSNorm", "stage": "forward", "imported": true, "source_sha256": "7a8e458db67aeba643145094552b744815458f64997b103a486740468a88c305", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 3.608720116317272}
+
+BENCH_PROBE {"file": "litgpt/model.py", "entry": "RMSNorm", "stage": "forward", "imported": true, "source_sha256": "7a8e458db67aeba643145094552b744815458f64997b103a486740468a88c305", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 3.608720116317272}

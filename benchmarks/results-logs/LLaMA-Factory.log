@@ -1,0 +1,114 @@
+{
+  "name": "LLaMA-Factory",
+  "url": "https://github.com/hiyouga/LLaMA-Factory.git",
+  "commit": "ca75f1edf3cb50343ed1c98605141c3e22075b5f",
+  "category": "LLM 训练与微调",
+  "paths": [
+    "src/llamafactory/model/model_utils",
+    "src/llamafactory/extras/logging.py",
+    "src/llamafactory/extras/constants.py",
+    "src/llamafactory/extras/packages.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 5441,
+      "before": {
+        "L1": 1,
+        "L2": 4,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 19,
+      "ast_parsed": 19,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 14.49,
+      "runtime": {
+        "file": "src/llamafactory/model/model_utils/visual.py",
+        "entry": "LlavaMultiModalProjectorForYiVLForVLLM",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "56b604052bd681358258f5dd47d0e978d85690ccf3020639e063fade0482d3ee",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          4
+        ],
+        "sum": 2.086162567138672e-07,
+        "seconds": 12.33
+      }
+    },
+    "rocm": {
+      "lines": 5441,
+      "before": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 4,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 19,
+      "ast_parsed": 19,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 7.45,
+      "runtime": {
+        "file": "src/llamafactory/model/model_utils/visual.py",
+        "entry": "LlavaMultiModalProjectorForYiVLForVLLM",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "56b604052bd681358258f5dd47d0e978d85690ccf3020639e063fade0482d3ee",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          4
+        ],
+        "sum": 2.086162567138672e-07,
+        "seconds": 12.651
+      }
+    }
+  },
+  "files": 19,
+  "checkout_seconds": 1.123,
+  "seconds": 48.21
+}
+[WARNING|2026-12-08 01:07:34] llamafactory.model.model_utils.visual:329 >> The hidden states seems to be silently casted in float32.
+BENCH_PROBE {"file": "src/llamafactory/model/model_utils/visual.py", "entry": "LlavaMultiModalProjectorForYiVLForVLLM", "stage": "forward", "imported": true, "source_sha256": "56b604052bd681358258f5dd47d0e978d85690ccf3020639e063fade0482d3ee", "preloaded": [], "status": "pass", "shape": [2, 3, 4], "sum": 2.086162567138672e-07}
+
+[WARNING|2026-12-08 01:07:54] llamafactory.model.model_utils.visual:329 >> The hidden states seems to be silently casted in float32.
+BENCH_PROBE {"file": "src/llamafactory/model/model_utils/visual.py", "entry": "LlavaMultiModalProjectorForYiVLForVLLM", "stage": "forward", "imported": true, "source_sha256": "56b604052bd681358258f5dd47d0e978d85690ccf3020639e063fade0482d3ee", "preloaded": [], "status": "pass", "shape": [2, 3, 4], "sum": 2.086162567138672e-07}

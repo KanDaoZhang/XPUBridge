@@ -1,0 +1,131 @@
+{
+  "name": "BLIP",
+  "url": "https://github.com/salesforce/BLIP.git",
+  "commit": "056a169437371659074aa2732649d5de3bffb4a8",
+  "category": "多模态与视觉理解",
+  "paths": [
+    "models"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 3364,
+      "before": {
+        "L1": 0,
+        "L2": 9,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 8,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.1111111111111111,
+      "risks_before": 8,
+      "risks_after": 7,
+      "python_files": 10,
+      "ast_parsed": 10,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 18.63,
+      "runtime": {
+        "file": "models/vit.py",
+        "entry": "Attention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "d92923a7294a0ee8a8fcd067272207d312ca5515d58e40f97c8d0fc146b7cd79",
+        "preloaded": [
+          "timm",
+          "fairscale"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.83815997838974,
+        "seconds": 9.353
+      }
+    },
+    "rocm": {
+      "lines": 3364,
+      "before": {
+        "L1": 0,
+        "L2": 9,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 8,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.1111111111111111,
+      "risks_before": 8,
+      "risks_after": 7,
+      "python_files": 10,
+      "ast_parsed": 10,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 18.208,
+      "runtime": {
+        "file": "models/vit.py",
+        "entry": "Attention",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "d92923a7294a0ee8a8fcd067272207d312ca5515d58e40f97c8d0fc146b7cd79",
+        "preloaded": [
+          "timm",
+          "fairscale"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 0.83815997838974,
+        "seconds": 9.278
+      }
+    }
+  },
+  "files": 10,
+  "checkout_seconds": 0.777,
+  "seconds": 56.389
+}
+BENCH_PROBE {"file": "models/vit.py", "entry": "Attention", "stage": "forward", "imported": true, "source_sha256": "d92923a7294a0ee8a8fcd067272207d312ca5515d58e40f97c8d0fc146b7cd79", "preloaded": ["timm", "fairscale"], "status": "pass", "shape": [2, 3, 8], "sum": 0.83815997838974}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+D:\port-bench\.venv\Lib\site-packages\timm\models\registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+D:\port-bench\.venv\Lib\site-packages\timm\models\layers\__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+D:\port-bench\.venv\Lib\site-packages\timm\models\helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+
+BENCH_PROBE {"file": "models/vit.py", "entry": "Attention", "stage": "forward", "imported": true, "source_sha256": "d92923a7294a0ee8a8fcd067272207d312ca5515d58e40f97c8d0fc146b7cd79", "preloaded": ["timm", "fairscale"], "status": "pass", "shape": [2, 3, 8], "sum": 0.83815997838974}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+D:\port-bench\.venv\Lib\site-packages\timm\models\registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+D:\port-bench\.venv\Lib\site-packages\timm\models\layers\__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+D:\port-bench\.venv\Lib\site-packages\timm\models\helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)

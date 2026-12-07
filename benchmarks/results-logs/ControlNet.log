@@ -1,0 +1,111 @@
+{
+  "name": "ControlNet",
+  "url": "https://github.com/lllyasviel/ControlNet.git",
+  "commit": "ed85cd1e25a5ed592f7d8178495b4483de0331bf",
+  "category": "Diffusion 与视觉生成",
+  "paths": [
+    "cldm",
+    "ldm/modules/diffusionmodules/util.py",
+    "ldm/models/diffusion/sampling_util.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 1259,
+      "before": {
+        "L1": 7,
+        "L2": 10,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 10,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 3,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 8.168,
+      "runtime": {
+        "file": "ldm/models/diffusion/sampling_util.py",
+        "entry": "norm_thresholding",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "9f49137656c2a4029fb61eb6b90eddb77676fabbc7cc744d534dad04648730f2",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 1.2227601930499077,
+        "seconds": 8.287
+      }
+    },
+    "rocm": {
+      "lines": 1259,
+      "before": {
+        "L1": 1,
+        "L2": 10,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 10,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 5.512,
+      "runtime": {
+        "file": "ldm/models/diffusion/sampling_util.py",
+        "entry": "norm_thresholding",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "9f49137656c2a4029fb61eb6b90eddb77676fabbc7cc744d534dad04648730f2",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 1.2227601930499077,
+        "seconds": 7.73
+      }
+    }
+  },
+  "files": 7,
+  "checkout_seconds": 0.702,
+  "seconds": 30.534
+}
+BENCH_PROBE {"file": "ldm/models/diffusion/sampling_util.py", "entry": "norm_thresholding", "stage": "forward", "imported": true, "source_sha256": "9f49137656c2a4029fb61eb6b90eddb77676fabbc7cc744d534dad04648730f2", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 1.2227601930499077}
+
+BENCH_PROBE {"file": "ldm/models/diffusion/sampling_util.py", "entry": "norm_thresholding", "stage": "forward", "imported": true, "source_sha256": "9f49137656c2a4029fb61eb6b90eddb77676fabbc7cc744d534dad04648730f2", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 1.2227601930499077}

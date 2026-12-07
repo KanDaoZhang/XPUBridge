@@ -1,3 +1,9 @@
+- id: custom.cuda_capability
+  kind: call
+  pattern: torch.cuda.get_device_capability
+  level: L3
+  auto_fixable: false
+  note: 检查 NVIDIA SM 版本依赖和回退分支，按硬件特性选择可用内核。
 - id: custom.cuda_profiler
   pattern: torch.profiler.ProfilerActivity.CUDA
   level: L3

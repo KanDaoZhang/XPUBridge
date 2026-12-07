@@ -1,2 +1,14 @@
+include README_CN.md Makefile docker-compose.yml .dockerignore .yamllint
+recursive-include kb *.yaml
 recursive-include tests *.py *.cu *.cuh
-include benchmarks/eval_metrics.py benchmarks/verify_nanogpt.py benchmarks/targets.yaml
+recursive-include benchmarks *.py *.yaml *.json *.md *.html *.txt *.log
+prune benchmarks/checkouts
+recursive-include docs *.md *.gif
+recursive-include integrations *.yml *.py
+recursive-include .github/workflows *.yml
+include scripts/record_demo.sh web/Dockerfile
+recursive-include web *.py *.txt
+recursive-include web/demos *.zip *.json
+recursive-include web/frontend *.json *.ts *.tsx *.css *.html *.cjs *.svg
+prune web/frontend/node_modules
+prune web/frontend/dist

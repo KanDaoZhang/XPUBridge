@@ -1,0 +1,107 @@
+{
+  "name": "generative-models",
+  "url": "https://github.com/Stability-AI/generative-models.git",
+  "commit": "e8cd657656fa5d61688191730d0e03242bf4ed44",
+  "category": "Diffusion 与视觉生成",
+  "paths": [
+    "sgm/modules/diffusionmodules"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 4331,
+      "before": {
+        "L1": 3,
+        "L2": 3,
+        "L3": 2
+      },
+      "after": {
+        "L1": 0,
+        "L2": 3,
+        "L3": 2
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 16,
+      "ast_parsed": 16,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 2,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 16.906,
+      "runtime": {
+        "file": "sgm/modules/diffusionmodules/util.py",
+        "entry": "timestep_embedding",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "f07f62a95bdc9d0bdb3273432cd0f0a1869bf0ca8da5826eaddb69b8f3748605",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          8
+        ],
+        "sum": 8.48756023182068,
+        "seconds": 7.607
+      }
+    },
+    "rocm": {
+      "lines": 4331,
+      "before": {
+        "L1": 2,
+        "L2": 3,
+        "L3": 2
+      },
+      "after": {
+        "L1": 0,
+        "L2": 3,
+        "L3": 2
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 2,
+      "risks_after": 2,
+      "python_files": 16,
+      "ast_parsed": 16,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 15.777,
+      "runtime": {
+        "file": "sgm/modules/diffusionmodules/util.py",
+        "entry": "timestep_embedding",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "bb62b1d2ff8ca65a2ebfbcb26355b3b31242f0436fecfe06f31d6d2acb34e281",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          8
+        ],
+        "sum": 8.48756023182068,
+        "seconds": 7.713
+      }
+    }
+  },
+  "files": 16,
+  "checkout_seconds": 1.131,
+  "seconds": 49.292
+}
+BENCH_PROBE {"file": "sgm/modules/diffusionmodules/util.py", "entry": "timestep_embedding", "stage": "forward", "imported": true, "source_sha256": "f07f62a95bdc9d0bdb3273432cd0f0a1869bf0ca8da5826eaddb69b8f3748605", "preloaded": [], "status": "pass", "shape": [2, 8], "sum": 8.48756023182068}
+
+BENCH_PROBE {"file": "sgm/modules/diffusionmodules/util.py", "entry": "timestep_embedding", "stage": "forward", "imported": true, "source_sha256": "bb62b1d2ff8ca65a2ebfbcb26355b3b31242f0436fecfe06f31d6d2acb34e281", "preloaded": [], "status": "pass", "shape": [2, 8], "sum": 8.48756023182068}

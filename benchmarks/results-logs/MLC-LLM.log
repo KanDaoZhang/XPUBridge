@@ -1,0 +1,115 @@
+{
+  "name": "MLC-LLM",
+  "url": "https://github.com/mlc-ai/mlc-llm.git",
+  "commit": "ca6274826acda36fc87c9f40218a8819318ff6bb",
+  "category": "推理引擎与量化",
+  "paths": [
+    "python/mlc_llm/model/llama",
+    "python/mlc_llm/op/attention.py",
+    "python/mlc_llm/model/model_utils.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 844,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.443,
+      "runtime": {
+        "file": "python/mlc_llm/model/model_utils.py",
+        "entry": "index_last_token",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "431a3a0799fdbbd520ba02457dd778019fee1e703f1e233b95a3bfbbe52ba747",
+        "preloaded": [
+          "tvm.relax.frontend.nn"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          1,
+          8
+        ],
+        "sum": 1.3097214251756668,
+        "seconds": 10.901
+      }
+    },
+    "rocm": {
+      "lines": 844,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.494,
+      "runtime": {
+        "file": "python/mlc_llm/model/model_utils.py",
+        "entry": "index_last_token",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "431a3a0799fdbbd520ba02457dd778019fee1e703f1e233b95a3bfbbe52ba747",
+        "preloaded": [
+          "tvm.relax.frontend.nn"
+        ],
+        "status": "pass",
+        "shape": [
+          2,
+          1,
+          8
+        ],
+        "sum": 1.3097214251756668,
+        "seconds": 10.416
+      }
+    }
+  },
+  "files": 5,
+  "checkout_seconds": 0.904,
+  "seconds": 25.289
+}
+BENCH_PROBE {"file": "python/mlc_llm/model/model_utils.py", "entry": "index_last_token", "stage": "forward", "imported": true, "source_sha256": "431a3a0799fdbbd520ba02457dd778019fee1e703f1e233b95a3bfbbe52ba747", "preloaded": ["tvm.relax.frontend.nn"], "status": "pass", "shape": [2, 1, 8], "sum": 1.3097214251756668}
+
+BENCH_PROBE {"file": "python/mlc_llm/model/model_utils.py", "entry": "index_last_token", "stage": "forward", "imported": true, "source_sha256": "431a3a0799fdbbd520ba02457dd778019fee1e703f1e233b95a3bfbbe52ba747", "preloaded": ["tvm.relax.frontend.nn"], "status": "pass", "shape": [2, 1, 8], "sum": 1.3097214251756668}

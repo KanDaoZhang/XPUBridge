@@ -1,0 +1,102 @@
+{
+  "name": "Fairseq2",
+  "url": "https://github.com/facebookresearch/fairseq2.git",
+  "commit": "bcd839136f82d03efe22a3a6be941fa3ccb909a2",
+  "category": "科学计算与强化学习",
+  "paths": [
+    "src/fairseq2/nn/transformer",
+    "src/fairseq2/nn/functional.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 4166,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 15,
+      "ast_parsed": 15,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 4.761,
+      "runtime": {
+        "file": "src/fairseq2/nn/functional.py",
+        "entry": "nll_loss",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "0cb1722b88cab3ca6c8bbcc4d57f7874d8e8e5f4b791f9a0ee6df9ce0c94b93a",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [],
+        "sum": 14.845475196838379,
+        "seconds": 7.541
+      }
+    },
+    "rocm": {
+      "lines": 4166,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 1,
+      "risks_after": 1,
+      "python_files": 15,
+      "ast_parsed": 15,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 4.768,
+      "runtime": {
+        "file": "src/fairseq2/nn/functional.py",
+        "entry": "nll_loss",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "0cb1722b88cab3ca6c8bbcc4d57f7874d8e8e5f4b791f9a0ee6df9ce0c94b93a",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [],
+        "sum": 14.845475196838379,
+        "seconds": 7.254
+      }
+    }
+  },
+  "files": 15,
+  "checkout_seconds": 0.541,
+  "seconds": 25.017
+}
+BENCH_PROBE {"file": "src/fairseq2/nn/functional.py", "entry": "nll_loss", "stage": "forward", "imported": true, "source_sha256": "0cb1722b88cab3ca6c8bbcc4d57f7874d8e8e5f4b791f9a0ee6df9ce0c94b93a", "preloaded": [], "status": "pass", "shape": [], "sum": 14.845475196838379}
+
+BENCH_PROBE {"file": "src/fairseq2/nn/functional.py", "entry": "nll_loss", "stage": "forward", "imported": true, "source_sha256": "0cb1722b88cab3ca6c8bbcc4d57f7874d8e8e5f4b791f9a0ee6df9ce0c94b93a", "preloaded": [], "status": "pass", "shape": [], "sum": 14.845475196838379}

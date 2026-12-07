@@ -9,7 +9,9 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
 Level = Literal["L1", "L2", "L3"]
-Kind = Literal["symbol", "call", "method", "argument", "import", "setup_call", "file", "namespace", "device"]
+Kind = Literal[
+    "symbol", "call", "method", "argument", "import", "setup_call", "file", "namespace", "device", "guard"
+]
 FixMode = Literal["rewrite_import", "rewrite_call", "rewrite_arg", "rewrite_attr"]
 RULE_FILES: dict[str, Level] = {
     "api_mapping.yaml": "L1",
@@ -56,6 +58,7 @@ class Rule(BaseModel):
                 "device": ("rewrite_arg",),
                 "method": ("rewrite_call",),
                 "symbol": ("rewrite_attr", "rewrite_call"),
+                "guard": ("rewrite_call",),
             }
             if self.fix_mode not in allowed.get(self.kind, ()):
                 raise ValueError(f"invalid fix_mode {self.fix_mode} for {self.kind}")

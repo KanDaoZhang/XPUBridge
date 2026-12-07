@@ -1,0 +1,2468 @@
+{
+  "schema": 1,
+  "started_utc": "2026-12-07T16:49:21.612455+00:00",
+  "workers": 4,
+  "static_only": true,
+  "expected": 30,
+  "manifest_sha256": "228f20f571cb324d704fd26326b4bfaa47780128d12649cf56b1a7bdb176d621",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "npu-port": "0.4.0",
+    "torch": "2.15.0",
+    "libcst": "1.9.0",
+    "PyYAML": "6.0.4"
+  },
+  "targets": [
+    {
+      "name": "nanoGPT",
+      "url": "https://github.com/karpathy/nanoGPT.git",
+      "commit": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "category": "LLM 训练与微调",
+      "paths": [
+        "model.py",
+        "train.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 666,
+          "before": {
+            "L1": 11,
+            "L2": 7,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 6,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.14285714285714285,
+          "risks_before": 3,
+          "risks_after": 2,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 7.481,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 666,
+          "before": {
+            "L1": 1,
+            "L2": 5,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.2,
+          "risks_before": 3,
+          "risks_after": 2,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 7.67,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 2,
+      "checkout_seconds": 0.834,
+      "seconds": 16.111
+    },
+    {
+      "name": "LitGPT",
+      "url": "https://github.com/Lightning-AI/litgpt.git",
+      "commit": "c50b5746248fd3a2633a076de44c2faf5c434601",
+      "category": "LLM 训练与微调",
+      "paths": [
+        "litgpt/model.py",
+        "litgpt/config.py",
+        "litgpt/utils.py",
+        "litgpt/scripts/convert_hf_checkpoint.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 5042,
+          "before": {
+            "L1": 5,
+            "L2": 6,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 6,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 3,
+          "risks_after": 3,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 16.998,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 5042,
+          "before": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 3,
+          "risks_after": 3,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 7.58,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 4,
+      "checkout_seconds": 0.991,
+      "seconds": 25.709
+    },
+    {
+      "name": "Torchtitan",
+      "url": "https://github.com/pytorch/torchtitan.git",
+      "commit": "f7084fc78567f865d0c411f2c7b9bbbef6b155ac",
+      "category": "LLM 训练与微调",
+      "paths": [
+        "torchtitan/models/llama3/model",
+        "torchtitan/models/attention.py",
+        "torchtitan/tools/utils.py",
+        "torchtitan/tools/logging.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 940,
+          "before": {
+            "L1": 2,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": null,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 2.755,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 940,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.241,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 5,
+      "checkout_seconds": 0.992,
+      "seconds": 5.133
+    },
+    {
+      "name": "LLaMA-Factory",
+      "url": "https://github.com/hiyouga/LLaMA-Factory.git",
+      "commit": "ca75f1edf3cb50343ed1c98605141c3e22075b5f",
+      "category": "LLM 训练与微调",
+      "paths": [
+        "src/llamafactory/model/model_utils",
+        "src/llamafactory/extras/logging.py",
+        "src/llamafactory/extras/constants.py",
+        "src/llamafactory/extras/packages.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 5441,
+          "before": {
+            "L1": 1,
+            "L2": 4,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 19,
+          "ast_parsed": 19,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 14.993,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 5441,
+          "before": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 19,
+          "ast_parsed": 19,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 7.46,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 19,
+      "checkout_seconds": 3.921,
+      "seconds": 26.56
+    },
+    {
+      "name": "PEFT",
+      "url": "https://github.com/huggingface/peft.git",
+      "commit": "de88c703065fdd3a05521da1054c0463d16ea33c",
+      "category": "LLM 训练与微调",
+      "paths": [
+        "src/peft/tuners/lora",
+        "src/peft/tuners/prefix_tuning/model.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 5631,
+          "before": {
+            "L1": 1,
+            "L2": 7,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 7,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 15,
+          "ast_parsed": 15,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 22.16,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 5631,
+          "before": {
+            "L1": 0,
+            "L2": 7,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 7,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 15,
+          "ast_parsed": 15,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 10.796,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 15,
+      "checkout_seconds": 0.95,
+      "seconds": 34.055
+    },
+    {
+      "name": "Unsloth",
+      "url": "https://github.com/unslothai/unsloth.git",
+      "commit": "923e2ed5f35eb745930f880899a8b21ba554e82e",
+      "category": "LLM 训练与微调",
+      "paths": [
+        "unsloth/models/llama.py",
+        "unsloth/kernels/rms_layernorm.py",
+        "unsloth/models/diffusion_loss.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 8006,
+          "before": {
+            "L1": 12,
+            "L2": 8,
+            "L3": 12
+          },
+          "after": {
+            "L1": 0,
+            "L2": 8,
+            "L3": 12
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 2,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 43.529,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 8006,
+          "before": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 12
+          },
+          "after": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 12
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 15.046,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 3,
+      "checkout_seconds": 0.78,
+      "seconds": 59.484
+    },
+    {
+      "name": "diffusers",
+      "url": "https://github.com/huggingface/diffusers.git",
+      "commit": "560fb5f4d65b8593c13e4be50a59b1fd9c2d9992",
+      "category": "Diffusion 与视觉生成",
+      "paths": [
+        "src/diffusers/pipelines/ddpm",
+        "src/diffusers/pipelines/ddim",
+        "src/diffusers/pipelines/dit"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 576,
+          "before": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 6,
+          "ast_parsed": 6,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 0.784,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 576,
+          "before": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 6,
+          "ast_parsed": 6,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 0.667,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 6,
+      "checkout_seconds": 0.949,
+      "seconds": 2.54
+    },
+    {
+      "name": "generative-models",
+      "url": "https://github.com/Stability-AI/generative-models.git",
+      "commit": "e8cd657656fa5d61688191730d0e03242bf4ed44",
+      "category": "Diffusion 与视觉生成",
+      "paths": [
+        "sgm/modules/diffusionmodules"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 4331,
+          "before": {
+            "L1": 3,
+            "L2": 3,
+            "L3": 2
+          },
+          "after": {
+            "L1": 0,
+            "L2": 3,
+            "L3": 2
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 16,
+          "ast_parsed": 16,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 2,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 15.494,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 4331,
+          "before": {
+            "L1": 2,
+            "L2": 3,
+            "L3": 2
+          },
+          "after": {
+            "L1": 0,
+            "L2": 3,
+            "L3": 2
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 16,
+          "ast_parsed": 16,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 15.143,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 16,
+      "checkout_seconds": 0.914,
+      "seconds": 31.695
+    },
+    {
+      "name": "DiT",
+      "url": "https://github.com/facebookresearch/DiT.git",
+      "commit": "ed81ce2229091fd4ecc9a223645f95cf379d582b",
+      "category": "Diffusion 与视觉生成",
+      "paths": [
+        "models.py",
+        "diffusion/gaussian_diffusion.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 1243,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.948,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 1243,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.953,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 2,
+      "checkout_seconds": 0.804,
+      "seconds": 4.816
+    },
+    {
+      "name": "ControlNet",
+      "url": "https://github.com/lllyasviel/ControlNet.git",
+      "commit": "ed85cd1e25a5ed592f7d8178495b4483de0331bf",
+      "category": "Diffusion 与视觉生成",
+      "paths": [
+        "cldm",
+        "ldm/modules/diffusionmodules/util.py",
+        "ldm/models/diffusion/sampling_util.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 1259,
+          "before": {
+            "L1": 7,
+            "L2": 10,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 10,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 3,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 7.595,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 1259,
+          "before": {
+            "L1": 1,
+            "L2": 10,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 10,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 5.62,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 7,
+      "checkout_seconds": 0.939,
+      "seconds": 14.286
+    },
+    {
+      "name": "ComfyUI",
+      "url": "https://github.com/comfyanonymous/ComfyUI.git",
+      "commit": "9aac21f894a122ddb8d825c57ad61c0db5e630db",
+      "category": "Diffusion 与视觉生成",
+      "paths": [
+        "nodes.py",
+        "comfy_extras/nodes_latent.py",
+        "comfy_extras/nodes_post_processing.py",
+        "comfy_extras/nodes_align_your_steps.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 2922,
+          "before": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 5.771,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 2922,
+          "before": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 6.054,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 4,
+      "checkout_seconds": 0.819,
+      "seconds": 12.763
+    },
+    {
+      "name": "PixArt-alpha",
+      "url": "https://github.com/PixArt-alpha/PixArt-alpha.git",
+      "commit": "cac2fd3b4544cf7620d8fbbf8b19d97ffcb85892",
+      "category": "Diffusion 与视觉生成",
+      "paths": [
+        "diffusion/model/nets",
+        "diffusion/dpm_solver.py",
+        "diffusion/model/dpm_solver.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 2531,
+          "before": {
+            "L1": 4,
+            "L2": 8,
+            "L3": 1
+          },
+          "after": {
+            "L1": 0,
+            "L2": 6,
+            "L3": 1
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.25,
+          "risks_before": 5,
+          "risks_after": 3,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 3,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 27.156,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 2531,
+          "before": {
+            "L1": 1,
+            "L2": 8,
+            "L3": 1
+          },
+          "after": {
+            "L1": 0,
+            "L2": 6,
+            "L3": 1
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.25,
+          "risks_before": 5,
+          "risks_after": 3,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 3,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 23.946,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 7,
+      "checkout_seconds": 1.015,
+      "seconds": 52.25
+    },
+    {
+      "name": "BLIP",
+      "url": "https://github.com/salesforce/BLIP.git",
+      "commit": "056a169437371659074aa2732649d5de3bffb4a8",
+      "category": "多模态与视觉理解",
+      "paths": [
+        "models"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 3364,
+          "before": {
+            "L1": 0,
+            "L2": 9,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 8,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.1111111111111111,
+          "risks_before": 8,
+          "risks_after": 7,
+          "python_files": 10,
+          "ast_parsed": 10,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 20.654,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 3364,
+          "before": {
+            "L1": 0,
+            "L2": 9,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 8,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.1111111111111111,
+          "risks_before": 8,
+          "risks_after": 7,
+          "python_files": 10,
+          "ast_parsed": 10,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 17.93,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 10,
+      "checkout_seconds": 1.018,
+      "seconds": 39.735
+    },
+    {
+      "name": "LLaVA",
+      "url": "https://github.com/haotian-liu/LLaVA.git",
+      "commit": "c121f0432da27facab705978f83c4ada465e46fd",
+      "category": "多模态与视觉理解",
+      "paths": [
+        "llava/model/multimodal_projector",
+        "llava/model/llava_arch.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 419,
+          "before": {
+            "L1": 0,
+            "L2": 10,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 10,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.051,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 419,
+          "before": {
+            "L1": 0,
+            "L2": 10,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 10,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.016,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 2,
+      "checkout_seconds": 0.705,
+      "seconds": 2.9
+    },
+    {
+      "name": "Qwen2-VL",
+      "url": "https://github.com/QwenLM/Qwen2-VL.git",
+      "commit": "96588727e44c78b25ba03ea03b8e12f7e64fd0da",
+      "category": "多模态与视觉理解",
+      "paths": [
+        "evaluation/RealWorldQA/run_realworldqa.py",
+        "qwen-vl-utils/src/qwen_vl_utils"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 931,
+          "before": {
+            "L1": 2,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 4.781,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 931,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 2.167,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 3,
+      "checkout_seconds": 1.025,
+      "seconds": 8.14
+    },
+    {
+      "name": "Segment-Anything",
+      "url": "https://github.com/facebookresearch/segment-anything.git",
+      "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+      "category": "多模态与视觉理解",
+      "paths": [
+        "segment_anything/modeling"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 1253,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 2.238,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 1253,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.893,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 7,
+      "checkout_seconds": 0.533,
+      "seconds": 4.815
+    },
+    {
+      "name": "GroundingDINO",
+      "url": "https://github.com/IDEA-Research/GroundingDINO.git",
+      "commit": "856dde20aee659246248e20734ef9ba5214f5e44",
+      "category": "多模态与视觉理解",
+      "paths": [
+        "groundingdino/models/GroundingDINO/backbone",
+        "groundingdino/models/GroundingDINO/fuse_modules.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 1507,
+          "before": {
+            "L1": 0,
+            "L2": 1,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 1.0,
+          "risks_before": 4,
+          "risks_after": 3,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 9.308,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 1507,
+          "before": {
+            "L1": 0,
+            "L2": 1,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 1.0,
+          "risks_before": 4,
+          "risks_after": 3,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 9.706,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 5,
+      "checkout_seconds": 0.894,
+      "seconds": 20.033
+    },
+    {
+      "name": "DINOv2",
+      "url": "https://github.com/facebookresearch/dinov2.git",
+      "commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "category": "多模态与视觉理解",
+      "paths": [
+        "dinov2/layers"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 781,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 9,
+          "ast_parsed": 9,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.635,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 781,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 2,
+          "risks_after": 2,
+          "python_files": 9,
+          "ast_parsed": 9,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.393,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 9,
+      "checkout_seconds": 0.728,
+      "seconds": 3.892
+    },
+    {
+      "name": "vLLM",
+      "url": "https://github.com/vllm-project/vllm.git",
+      "commit": "ed6e9075d31e32c8548b480a47d1ffb77da1f54c",
+      "category": "推理引擎与量化",
+      "paths": [
+        "vllm/model_executor/models/llama.py",
+        "vllm/model_executor/layers/activation.py",
+        "vllm/model_executor/layers/logits_processor.py",
+        "vllm/model_executor/layers/fused_moe/moe_torch_iterative.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 1228,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 3,
+          "risks_after": 3,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.902,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 1228,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 3,
+          "risks_after": 3,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.869,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 4,
+      "checkout_seconds": 0.566,
+      "seconds": 4.456
+    },
+    {
+      "name": "SGLang",
+      "url": "https://github.com/sgl-project/sglang.git",
+      "commit": "6aaeb84872f096df1b4ed78cbe6ba5ef8435f5ed",
+      "category": "推理引擎与量化",
+      "paths": [
+        "python/sglang/srt/models/llama.py",
+        "python/sglang/srt/layers/pooler.py",
+        "python/sglang/srt/sampling/custom_logit_processor.py",
+        "python/sglang/srt/sampling/penaltylib/orchestrator.py",
+        "python/sglang/srt/sampling/penaltylib/frequency_penalty.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 951,
+          "before": {
+            "L1": 2,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 3.9,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 951,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.389,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 5,
+      "checkout_seconds": 1.188,
+      "seconds": 6.606
+    },
+    {
+      "name": "AutoAWQ",
+      "url": "https://github.com/casper-hansen/AutoAWQ.git",
+      "commit": "88e4c76b20755db275574e6a03c83c84ba3bece5",
+      "category": "推理引擎与量化",
+      "paths": [
+        "awq/modules"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 3345,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 20,
+          "ast_parsed": 20,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 5.588,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 3345,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 3
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 20,
+          "ast_parsed": 20,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 5.222,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 20,
+      "checkout_seconds": 0.663,
+      "seconds": 11.64
+    },
+    {
+      "name": "AutoGPTQ",
+      "url": "https://github.com/AutoGPTQ/AutoGPTQ.git",
+      "commit": "9f7d37072917ab3a7545835f23e808294a542153",
+      "category": "推理引擎与量化",
+      "paths": [
+        "auto_gptq/quantization",
+        "auto_gptq/nn_modules/qlinear/qlinear_cuda.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 933,
+          "before": {
+            "L1": 4,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 4.573,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 933,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 2.006,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 5,
+      "checkout_seconds": 1.104,
+      "seconds": 7.805
+    },
+    {
+      "name": "ExLlamaV2",
+      "url": "https://github.com/turboderp-org/exllamav2.git",
+      "commit": "7dc12af3a81f34ac3f27cd7602ed539b638933ca",
+      "category": "推理引擎与量化",
+      "paths": [
+        "exllamav2/rmsnorm.py",
+        "exllamav2/attn.py",
+        "exllamav2/rope.py",
+        "exllamav2/pos_embedding.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 2179,
+          "before": {
+            "L1": 1,
+            "L2": 1,
+            "L3": 5
+          },
+          "after": {
+            "L1": 0,
+            "L2": 1,
+            "L3": 5
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 3,
+          "risks_after": 3,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 11.375,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 2179,
+          "before": {
+            "L1": 0,
+            "L2": 1,
+            "L3": 5
+          },
+          "after": {
+            "L1": 0,
+            "L2": 1,
+            "L3": 5
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 3,
+          "risks_after": 3,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 4.108,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 4,
+      "checkout_seconds": 1.121,
+      "seconds": 16.73
+    },
+    {
+      "name": "MLC-LLM",
+      "url": "https://github.com/mlc-ai/mlc-llm.git",
+      "commit": "ca6274826acda36fc87c9f40218a8819318ff6bb",
+      "category": "推理引擎与量化",
+      "paths": [
+        "python/mlc_llm/model/llama",
+        "python/mlc_llm/op/attention.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 830,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.274,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 830,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 4,
+          "ast_parsed": 4,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 1.287,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 4,
+      "checkout_seconds": 0.902,
+      "seconds": 3.587
+    },
+    {
+      "name": "CleanRL",
+      "url": "https://github.com/vwxyzjn/cleanrl.git",
+      "commit": "fe8d8a03c41a7ef5b523e2e354bd01c363e786bb",
+      "category": "科学计算与强化学习",
+      "paths": [
+        "cleanrl/ppo.py",
+        "cleanrl/ppo_continuous_action.py",
+        "cleanrl/ppo_atari.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 994,
+          "before": {
+            "L1": 6,
+            "L2": 24,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 24,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 24,
+          "risks_after": 24,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 3,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 13.047,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 994,
+          "before": {
+            "L1": 0,
+            "L2": 24,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 24,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 24,
+          "risks_after": 24,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 8.423,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 3,
+      "checkout_seconds": 0.918,
+      "seconds": 22.502
+    },
+    {
+      "name": "Stable-Baselines3",
+      "url": "https://github.com/DLR-RM/stable-baselines3.git",
+      "commit": "ee8a77defb0ea8c02d3f1096ea24aa3556452030",
+      "category": "科学计算与强化学习",
+      "paths": [
+        "stable_baselines3/common/torch_layers.py",
+        "stable_baselines3/common/policies.py",
+        "stable_baselines3/ppo"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 1669,
+          "before": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 5,
+          "risks_after": 5,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 3.317,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 1669,
+          "before": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 5,
+          "risks_after": 5,
+          "python_files": 5,
+          "ast_parsed": 5,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 3.32,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 5,
+      "checkout_seconds": 0.74,
+      "seconds": 7.499
+    },
+    {
+      "name": "OpenFold",
+      "url": "https://github.com/aqlaboratory/openfold.git",
+      "commit": "be2ec1841f16c966c65ae0e7599ebbadc725757d",
+      "category": "科学计算与强化学习",
+      "paths": [
+        "openfold/model/primitives.py",
+        "openfold/model/dropout.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 1029,
+          "before": {
+            "L1": 4,
+            "L2": 0,
+            "L3": 2
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 2
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 4.651,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 1029,
+          "before": {
+            "L1": 1,
+            "L2": 0,
+            "L3": 2
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 2
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": null,
+          "risks_before": 0,
+          "risks_after": 0,
+          "python_files": 2,
+          "ast_parsed": 2,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 4.596,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 2,
+      "checkout_seconds": 0.465,
+      "seconds": 9.855
+    },
+    {
+      "name": "PyTorch-Geometric",
+      "url": "https://github.com/pyg-team/pytorch_geometric.git",
+      "commit": "7ca40d635c4757f53ec2a1260e4a9e6505f8ad49",
+      "category": "科学计算与强化学习",
+      "paths": [
+        "examples/jit",
+        "examples/gcn.py",
+        "examples/gat.py",
+        "examples/multi_gpu/distributed_sampling.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 653,
+          "before": {
+            "L1": 12,
+            "L2": 8,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 8,
+            "L3": 0
+          },
+          "l1_clearance": 1.0,
+          "l2_fix_rate": 0.0,
+          "risks_before": 5,
+          "risks_after": 5,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 6,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 6.606,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 653,
+          "before": {
+            "L1": 0,
+            "L2": 8,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 8,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.0,
+          "risks_before": 5,
+          "risks_after": 5,
+          "python_files": 7,
+          "ast_parsed": 7,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 3.628,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 7,
+      "checkout_seconds": 0.8,
+      "seconds": 11.155
+    },
+    {
+      "name": "Fairseq2",
+      "url": "https://github.com/facebookresearch/fairseq2.git",
+      "commit": "bcd839136f82d03efe22a3a6be941fa3ccb909a2",
+      "category": "科学计算与强化学习",
+      "paths": [
+        "src/fairseq2/nn/transformer",
+        "src/fairseq2/nn/functional.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 4166,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 15,
+          "ast_parsed": 15,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 4.531,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 4166,
+          "before": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": null,
+          "risks_before": 1,
+          "risks_after": 1,
+          "python_files": 15,
+          "ast_parsed": 15,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 0,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 4.474,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 15,
+      "checkout_seconds": 0.496,
+      "seconds": 9.643
+    },
+    {
+      "name": "Timm",
+      "url": "https://github.com/huggingface/pytorch-image-models.git",
+      "commit": "e44f14d7d2f557b9f3add82ee4f1ed2beefbb30d",
+      "category": "科学计算与强化学习",
+      "paths": [
+        "timm/models/vision_transformer.py",
+        "timm/layers/mlp.py",
+        "timm/layers/drop.py"
+      ],
+      "backends": {
+        "ascend": {
+          "lines": 4508,
+          "before": {
+            "L1": 0,
+            "L2": 3,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 2,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.3333333333333333,
+          "risks_before": 3,
+          "risks_after": 2,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 45.579,
+          "runtime": {
+            "status": "not_run"
+          }
+        },
+        "rocm": {
+          "lines": 4508,
+          "before": {
+            "L1": 0,
+            "L2": 3,
+            "L3": 0
+          },
+          "after": {
+            "L1": 0,
+            "L2": 2,
+            "L3": 0
+          },
+          "l1_clearance": null,
+          "l2_fix_rate": 0.3333333333333333,
+          "risks_before": 3,
+          "risks_after": 2,
+          "python_files": 3,
+          "ast_parsed": 3,
+          "ast_errors": [],
+          "scan_errors": {
+            "before": [],
+            "after": []
+          },
+          "migration_errors": [],
+          "replay_errors": [],
+          "changed_files": 1,
+          "second_diff": [],
+          "remaining_l1": [],
+          "static_seconds": 50.501,
+          "runtime": {
+            "status": "not_run"
+          }
+        }
+      },
+      "files": 3,
+      "checkout_seconds": 0.522,
+      "seconds": 96.729
+    }
+  ],
+  "wall_seconds": 210.885
+}

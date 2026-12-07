@@ -1,0 +1,110 @@
+{
+  "name": "AutoGPTQ",
+  "url": "https://github.com/AutoGPTQ/AutoGPTQ.git",
+  "commit": "9f7d37072917ab3a7545835f23e808294a542153",
+  "category": "推理引擎与量化",
+  "paths": [
+    "auto_gptq/quantization",
+    "auto_gptq/nn_modules/qlinear/qlinear_cuda.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 933,
+      "before": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 5.518,
+      "runtime": {
+        "file": "auto_gptq/quantization/quantizer.py",
+        "entry": "quantize",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "2e0b4588cfc5bd250c8a635697ee1a1d59d65741bf1d4e3a18ce2b79befe2a5d",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 2.0,
+        "seconds": 7.587
+      }
+    },
+    "rocm": {
+      "lines": 933,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 5,
+      "ast_parsed": 5,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 2.028,
+      "runtime": {
+        "file": "auto_gptq/quantization/quantizer.py",
+        "entry": "quantize",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "2e0b4588cfc5bd250c8a635697ee1a1d59d65741bf1d4e3a18ce2b79befe2a5d",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          8
+        ],
+        "sum": 2.0,
+        "seconds": 7.755
+      }
+    }
+  },
+  "files": 5,
+  "checkout_seconds": 0.702,
+  "seconds": 23.72
+}
+BENCH_PROBE {"file": "auto_gptq/quantization/quantizer.py", "entry": "quantize", "stage": "forward", "imported": true, "source_sha256": "2e0b4588cfc5bd250c8a635697ee1a1d59d65741bf1d4e3a18ce2b79befe2a5d", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 2.0}
+
+BENCH_PROBE {"file": "auto_gptq/quantization/quantizer.py", "entry": "quantize", "stage": "forward", "imported": true, "source_sha256": "2e0b4588cfc5bd250c8a635697ee1a1d59d65741bf1d4e3a18ce2b79befe2a5d", "preloaded": [], "status": "pass", "shape": [2, 3, 8], "sum": 2.0}

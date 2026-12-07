@@ -1,0 +1,114 @@
+{
+  "name": "PyTorch-Geometric",
+  "url": "https://github.com/pyg-team/pytorch_geometric.git",
+  "commit": "7ca40d635c4757f53ec2a1260e4a9e6505f8ad49",
+  "category": "科学计算与强化学习",
+  "paths": [
+    "examples/jit",
+    "examples/gcn.py",
+    "examples/gat.py",
+    "examples/multi_gpu/distributed_sampling.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 653,
+      "before": {
+        "L1": 12,
+        "L2": 8,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 8,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 5,
+      "risks_after": 5,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 6,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 6.897,
+      "runtime": {
+        "file": "examples/multi_gpu/distributed_sampling.py",
+        "entry": "SAGE",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "2a47cff0631b3c013bec068ca0d9baff30a875af681a448ef652c34b00609c5f",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          6,
+          2
+        ],
+        "sum": 2.5480308178812265,
+        "seconds": 10.019
+      }
+    },
+    "rocm": {
+      "lines": 653,
+      "before": {
+        "L1": 0,
+        "L2": 8,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 8,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 5,
+      "risks_after": 5,
+      "python_files": 7,
+      "ast_parsed": 7,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 3.813,
+      "runtime": {
+        "file": "examples/multi_gpu/distributed_sampling.py",
+        "entry": "SAGE",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "747e7eca92ac9735f6cbe0a34ec71004cd86fca9238bbadddd3cdaa5cf63ea48",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          6,
+          2
+        ],
+        "sum": 2.5480308178812265,
+        "seconds": 9.842
+      }
+    }
+  },
+  "files": 7,
+  "checkout_seconds": 0.583,
+  "seconds": 31.284
+}
+BENCH_PROBE {"file": "examples/multi_gpu/distributed_sampling.py", "entry": "SAGE", "stage": "forward", "imported": true, "source_sha256": "2a47cff0631b3c013bec068ca0d9baff30a875af681a448ef652c34b00609c5f", "preloaded": [], "status": "pass", "shape": [6, 2], "sum": 2.5480308178812265}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+BENCH_PROBE {"file": "examples/multi_gpu/distributed_sampling.py", "entry": "SAGE", "stage": "forward", "imported": true, "source_sha256": "747e7eca92ac9735f6cbe0a34ec71004cd86fca9238bbadddd3cdaa5cf63ea48", "preloaded": [], "status": "pass", "shape": [6, 2], "sum": 2.5480308178812265}
+D:\port-bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(

@@ -70,7 +70,14 @@ def watch_retained_calls(torch, state, stack):
         # must still be observable. The call trace runs before the call profile.
         if event == "call" and sys.getprofile() is None:
             sys.setprofile(profile)
-        return previous_trace(frame, event, arg) if previous_trace else None
+        if previous_trace is None:
+            return None
+        local_trace = previous_trace(frame, event, arg)
+        # Some native tracers re-install themselves when called from Python.
+        # Keep their per-frame callback and retain the global call hook.
+        if sys.gettrace() is not rearm:
+            sys.settrace(rearm)
+        return local_trace
 
     def restore():
         sys.settrace(previous_trace)

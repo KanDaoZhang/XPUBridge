@@ -1,0 +1,5 @@
+[
+  {"id":"demo-nanogpt","name":"nanoGPT","source":"karpathy/nanoGPT","revision":"3adf61e154c3fe3fca428ad6bc3818b27a3b8291","target":"910b","description":"GPT pretraining and sampling","scope":"Full repository"},
+  {"id":"demo-blip","name":"BLIP","source":"salesforce/BLIP","revision":"48211a1594f1321b00f14c9f7a5b4813144b2fb9","target":"mi300x","description":"Vision-language model components","scope":"models/ and license"},
+  {"id":"demo-dit","name":"DiT","source":"facebookresearch/DiT","revision":"ed81ce2229091fd4ecc9a223645f95cf379d582b","target":"910c","description":"Diffusion transformer training","scope":"Python sources and license"}
+]

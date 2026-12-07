@@ -1,0 +1,112 @@
+{
+  "name": "Qwen2-VL",
+  "url": "https://github.com/QwenLM/Qwen2-VL.git",
+  "commit": "96588727e44c78b25ba03ea03b8e12f7e64fd0da",
+  "category": "多模态与视觉理解",
+  "paths": [
+    "evaluation/RealWorldQA/run_realworldqa.py",
+    "qwen-vl-utils/src/qwen_vl_utils"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 931,
+      "before": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 1,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 4.12,
+      "runtime": {
+        "file": "qwen-vl-utils/src/qwen_vl_utils/vision_process.py",
+        "entry": "fetch_video",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "46c056f52f8acd2597a46377868f0bf7436dd893ee2ca53cc3c4cb59ebae7bf0",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          56,
+          56
+        ],
+        "sum": 1599360.0,
+        "seconds": 8.417
+      }
+    },
+    "rocm": {
+      "lines": 931,
+      "before": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": null,
+      "risks_before": 0,
+      "risks_after": 0,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 1.596,
+      "runtime": {
+        "file": "qwen-vl-utils/src/qwen_vl_utils/vision_process.py",
+        "entry": "fetch_video",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "46c056f52f8acd2597a46377868f0bf7436dd893ee2ca53cc3c4cb59ebae7bf0",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          3,
+          56,
+          56
+        ],
+        "sum": 1599360.0,
+        "seconds": 8.231
+      }
+    }
+  },
+  "files": 3,
+  "checkout_seconds": 0.71,
+  "seconds": 23.203
+}
+BENCH_PROBE {"file": "qwen-vl-utils/src/qwen_vl_utils/vision_process.py", "entry": "fetch_video", "stage": "forward", "imported": true, "source_sha256": "46c056f52f8acd2597a46377868f0bf7436dd893ee2ca53cc3c4cb59ebae7bf0", "preloaded": [], "status": "pass", "shape": [2, 3, 56, 56], "sum": 1599360.0}
+
+BENCH_PROBE {"file": "qwen-vl-utils/src/qwen_vl_utils/vision_process.py", "entry": "fetch_video", "stage": "forward", "imported": true, "source_sha256": "46c056f52f8acd2597a46377868f0bf7436dd893ee2ca53cc3c4cb59ebae7bf0", "preloaded": [], "status": "pass", "shape": [2, 3, 56, 56], "sum": 1599360.0}

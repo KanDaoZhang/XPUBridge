@@ -1,0 +1,109 @@
+{
+  "name": "CleanRL",
+  "url": "https://github.com/vwxyzjn/cleanrl.git",
+  "commit": "fe8d8a03c41a7ef5b523e2e354bd01c363e786bb",
+  "category": "科学计算与强化学习",
+  "paths": [
+    "cleanrl/ppo.py",
+    "cleanrl/ppo_continuous_action.py",
+    "cleanrl/ppo_atari.py"
+  ],
+  "backends": {
+    "ascend": {
+      "lines": 994,
+      "before": {
+        "L1": 6,
+        "L2": 24,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 24,
+        "L3": 0
+      },
+      "l1_clearance": 1.0,
+      "l2_fix_rate": 0.0,
+      "risks_before": 24,
+      "risks_after": 24,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 3,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 14.169,
+      "runtime": {
+        "file": "cleanrl/ppo.py",
+        "entry": "Agent.get_value",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "516cc1fddaff3536ef471915d0a8fab0719b37a024bd609bcbd6111dcb2d3ad0",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          1
+        ],
+        "sum": 0.010827958583831787,
+        "seconds": 8.171
+      }
+    },
+    "rocm": {
+      "lines": 994,
+      "before": {
+        "L1": 0,
+        "L2": 24,
+        "L3": 0
+      },
+      "after": {
+        "L1": 0,
+        "L2": 24,
+        "L3": 0
+      },
+      "l1_clearance": null,
+      "l2_fix_rate": 0.0,
+      "risks_before": 24,
+      "risks_after": 24,
+      "python_files": 3,
+      "ast_parsed": 3,
+      "ast_errors": [],
+      "scan_errors": {
+        "before": [],
+        "after": []
+      },
+      "migration_errors": [],
+      "replay_errors": [],
+      "changed_files": 0,
+      "second_diff": [],
+      "remaining_l1": [],
+      "static_seconds": 8.893,
+      "runtime": {
+        "file": "cleanrl/ppo.py",
+        "entry": "Agent.get_value",
+        "stage": "forward",
+        "imported": true,
+        "source_sha256": "d8dfbb7ac0b21e747b77d6e6673e566db4d6cdacc83bcebcd19cf87ad0e459ae",
+        "preloaded": [],
+        "status": "pass",
+        "shape": [
+          2,
+          1
+        ],
+        "sum": 0.010827958583831787,
+        "seconds": 8.365
+      }
+    }
+  },
+  "files": 3,
+  "checkout_seconds": 0.581,
+  "seconds": 40.307
+}
+BENCH_PROBE {"file": "cleanrl/ppo.py", "entry": "Agent.get_value", "stage": "forward", "imported": true, "source_sha256": "516cc1fddaff3536ef471915d0a8fab0719b37a024bd609bcbd6111dcb2d3ad0", "preloaded": [], "status": "pass", "shape": [2, 1], "sum": 0.010827958583831787}
+
+BENCH_PROBE {"file": "cleanrl/ppo.py", "entry": "Agent.get_value", "stage": "forward", "imported": true, "source_sha256": "d8dfbb7ac0b21e747b77d6e6673e566db4d6cdacc83bcebcd19cf87ad0e459ae", "preloaded": [], "status": "pass", "shape": [2, 1], "sum": 0.010827958583831787}
