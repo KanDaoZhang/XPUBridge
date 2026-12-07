@@ -1,0 +1,90 @@
+# Review candidates. Method spellings on untyped receivers require type confirmation.
+- id: perf.cuda_only_branch
+  kind: device
+  pattern: CUDA-only branch
+  level: L2
+  auto_fixable: false
+  note: 此分支显式选择 CUDA，例如融合优化器或页锁定传输。审查 NPU 能力后选择实现，并验证通用回退分支。
+- id: perf.nonzero
+  kind: call
+  pattern: torch.nonzero
+  method: nonzero
+  level: L2
+  auto_fixable: false
+  note: 输出长度取决于输入数据。若只需掩码归约，可保留布尔掩码，比较目标 NPU 上的同步次数和耗时。
+- id: perf.unique
+  kind: call
+  pattern: torch.unique
+  method: unique
+  level: L2
+  auto_fixable: false
+  note: 用真实输入的基数测量去重开销。若数据已排序，可验证 unique_consecutive 是否满足语义。
+- id: perf.loop_item
+  kind: method
+  pattern: .item
+  no_args: true
+  in_loop: true
+  level: L2
+  auto_fixable: false
+  note: 若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。
+- id: perf.float64
+  pattern: torch.float64
+  aliases: [torch.double]
+  level: L2
+  auto_fixable: false
+  note: 按目标卡、算子及 CANN 版本核对 FP64 支持。需要降精度时，以原始 FP64 结果验证误差。
+- id: perf.double_cast
+  kind: method
+  pattern: .double
+  level: L2
+  auto_fixable: false
+  note: 若此处将张量提升至 FP64，请核对下游算子的类型支持与精度预算。
+- id: perf.loader_pin_memory
+  kind: argument
+  pattern: torch.utils.data.DataLoader
+  aliases: [torch.utils.data.dataloader.DataLoader]
+  argument: {name: pin_memory, position: 7, equals: true}
+  level: L2
+  auto_fixable: false
+  note: 在目标版本上对比页锁定开关与异步拷贝组合的吞吐、主机内存占用和数据等待时间。
+- id: perf.manual_pin
+  kind: method
+  pattern: .pin_memory
+  level: L2
+  auto_fixable: false
+  note: 核对输入是否已由 DataLoader 固定内存，并测量逐张量固定内存的主机开销。
+- id: perf.loop_tolist
+  kind: method
+  pattern: .tolist
+  no_args: true
+  in_loop: true
+  level: L2
+  auto_fixable: false
+  note: 若为设备张量，可先在设备侧筛选或归约，再批量转换为 Python 列表。
+- id: perf.loop_cpu
+  kind: method
+  pattern: .cpu
+  in_loop: true
+  level: L2
+  auto_fixable: false
+  note: 检查循环内设备到主机的传输量，合并小拷贝并保留确实需要的主机消费点。
+- id: perf.masked_select
+  kind: call
+  pattern: torch.masked_select
+  method: masked_select
+  level: L2
+  auto_fixable: false
+  note: 掩码会产生数据相关的输出长度。若下游接受固定形状，比较保留掩码的实现并验证梯度。
+- id: perf.loop_cat
+  kind: call
+  pattern: torch.cat
+  in_loop: true
+  level: L2
+  auto_fixable: false
+  note: 检查是否在每次迭代拼接增长中的张量。逐键拼接独立输入并写入新字典的模式不计入增长型拼接。
+- id: perf.svd
+  kind: call
+  pattern: torch.linalg.svd
+  level: L2
+  auto_fixable: false
+  note: 核对 dtype、矩阵尺寸与 driver 参数在目标平台的支持，比较重构误差及运行时间。

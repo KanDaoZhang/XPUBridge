@@ -1,0 +1,1611 @@
+{
+  "schema_version": 1,
+  "python": "3.13.5",
+  "torch": "2.12.0",
+  "targets": [
+    {
+      "name": "nanoGPT",
+      "commit": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "subdir": ".",
+      "notes": [
+        "train.py 通过配置变量传递 NCCL，启动时探测 BF16，并从设备字符串推导 AMP 的设备类型。",
+        "仅对 CUDA 启用的页锁定传输和融合 AdamW 在 NPU 分支沿用上游通用回退。bench.py 的 CUDA profiler 单独计为 L3。",
+        "无卡用例直接执行上游 train.py，以合成 token、一个 Transformer 块、BF16 autocast 和 AdamW 完成一步更新。DDP、编译、采样和 profiler 路径未执行。"
+      ],
+      "status": "PASS",
+      "revision": {
+        "source": "local clone",
+        "shallow": false,
+        "commit": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+        "tree": "ca93bcd9b9c9ff32d3016e1e2556644e68bef86a",
+        "url": "https://github.com/karpathy/nanoGPT.git",
+        "subdir": "."
+      },
+      "before": {
+        "files_scanned": 15,
+        "files_with_findings": 4,
+        "total_findings": 42,
+        "counts": {
+          "L1": 29,
+          "L2": 12,
+          "L3": 1
+        },
+        "complexity_score": 73,
+        "error_count": 0,
+        "lines_scanned": 1220,
+        "score_per_kloc": 59.836,
+        "l3_blocking_files": 1,
+        "score_by_level": {
+          "L1": 29,
+          "L2": 36,
+          "L3": 8
+        },
+        "by_rule": {
+          "device.binding": 4,
+          "cuda.is_available": 3,
+          "cuda.is_bf16_supported": 3,
+          "cuda.manual_seed": 2,
+          "precision.matmul_tf32": 3,
+          "precision.conv_tf32": 3,
+          "device.type_binding": 3,
+          "device.membership": 3,
+          "perf.manual_pin": 4,
+          "custom.cuda_profiler": 1,
+          "perf.loop_item": 4,
+          "cuda.synchronize": 2,
+          "perf.cuda_only_branch": 2,
+          "perf.loop_cat": 1,
+          "perf.loop_tolist": 1,
+          "dist.backend_binding": 1,
+          "cuda.set_device": 1,
+          "amp.cuda_scaler": 1
+        },
+        "findings": [
+          {
+            "path": "bench.py",
+            "line": 17,
+            "rule_id": "device.binding"
+          },
+          {
+            "path": "bench.py",
+            "line": 18,
+            "rule_id": "cuda.is_available"
+          },
+          {
+            "path": "bench.py",
+            "line": 18,
+            "rule_id": "cuda.is_bf16_supported"
+          },
+          {
+            "path": "bench.py",
+            "line": 25,
+            "rule_id": "cuda.manual_seed"
+          },
+          {
+            "path": "bench.py",
+            "line": 26,
+            "rule_id": "precision.matmul_tf32"
+          },
+          {
+            "path": "bench.py",
+            "line": 27,
+            "rule_id": "precision.conv_tf32"
+          },
+          {
+            "path": "bench.py",
+            "line": 28,
+            "rule_id": "device.type_binding"
+          },
+          {
+            "path": "bench.py",
+            "line": 28,
+            "rule_id": "device.membership"
+          },
+          {
+            "path": "bench.py",
+            "line": 42,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "bench.py",
+            "line": 42,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "bench.py",
+            "line": 73,
+            "rule_id": "custom.cuda_profiler"
+          },
+          {
+            "path": "bench.py",
+            "line": 91,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "bench.py",
+            "line": 99,
+            "rule_id": "cuda.synchronize"
+          },
+          {
+            "path": "bench.py",
+            "line": 110,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "bench.py",
+            "line": 112,
+            "rule_id": "cuda.synchronize"
+          },
+          {
+            "path": "model.py",
+            "line": 282,
+            "rule_id": "perf.cuda_only_branch"
+          },
+          {
+            "path": "model.py",
+            "line": 328,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "sample.py",
+            "line": 20,
+            "rule_id": "device.binding"
+          },
+          {
+            "path": "sample.py",
+            "line": 21,
+            "rule_id": "cuda.is_available"
+          },
+          {
+            "path": "sample.py",
+            "line": 21,
+            "rule_id": "cuda.is_bf16_supported"
+          },
+          {
+            "path": "sample.py",
+            "line": 27,
+            "rule_id": "cuda.manual_seed"
+          },
+          {
+            "path": "sample.py",
+            "line": 28,
+            "rule_id": "precision.matmul_tf32"
+          },
+          {
+            "path": "sample.py",
+            "line": 29,
+            "rule_id": "precision.conv_tf32"
+          },
+          {
+            "path": "sample.py",
+            "line": 30,
+            "rule_id": "device.type_binding"
+          },
+          {
+            "path": "sample.py",
+            "line": 30,
+            "rule_id": "device.membership"
+          },
+          {
+            "path": "sample.py",
+            "line": 88,
+            "rule_id": "perf.loop_tolist"
+          },
+          {
+            "path": "train.py",
+            "line": 70,
+            "rule_id": "dist.backend_binding"
+          },
+          {
+            "path": "train.py",
+            "line": 72,
+            "rule_id": "device.binding"
+          },
+          {
+            "path": "train.py",
+            "line": 73,
+            "rule_id": "cuda.is_available"
+          },
+          {
+            "path": "train.py",
+            "line": 73,
+            "rule_id": "cuda.is_bf16_supported"
+          },
+          {
+            "path": "train.py",
+            "line": 88,
+            "rule_id": "device.binding"
+          },
+          {
+            "path": "train.py",
+            "line": 89,
+            "rule_id": "cuda.set_device"
+          },
+          {
+            "path": "train.py",
+            "line": 107,
+            "rule_id": "precision.matmul_tf32"
+          },
+          {
+            "path": "train.py",
+            "line": 108,
+            "rule_id": "precision.conv_tf32"
+          },
+          {
+            "path": "train.py",
+            "line": 109,
+            "rule_id": "device.type_binding"
+          },
+          {
+            "path": "train.py",
+            "line": 109,
+            "rule_id": "device.membership"
+          },
+          {
+            "path": "train.py",
+            "line": 126,
+            "rule_id": "perf.cuda_only_branch"
+          },
+          {
+            "path": "train.py",
+            "line": 128,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "train.py",
+            "line": 128,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "train.py",
+            "line": 196,
+            "rule_id": "amp.cuda_scaler"
+          },
+          {
+            "path": "train.py",
+            "line": 225,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "train.py",
+            "line": 323,
+            "rule_id": "perf.loop_item"
+          }
+        ]
+      },
+      "patch_seconds": 4.8002,
+      "patch_output": "APPLY · 15 Python 文件 · 3 个文件有改动",
+      "after_l1": {
+        "files_scanned": 15,
+        "files_with_findings": 4,
+        "total_findings": 13,
+        "counts": {
+          "L1": 0,
+          "L2": 12,
+          "L3": 1
+        },
+        "complexity_score": 44,
+        "error_count": 0,
+        "lines_scanned": 1223,
+        "score_per_kloc": 35.977,
+        "l3_blocking_files": 1,
+        "score_by_level": {
+          "L1": 0,
+          "L2": 36,
+          "L3": 8
+        },
+        "by_rule": {
+          "perf.manual_pin": 4,
+          "custom.cuda_profiler": 1,
+          "perf.loop_item": 4,
+          "perf.cuda_only_branch": 2,
+          "perf.loop_cat": 1,
+          "perf.loop_tolist": 1
+        },
+        "findings": [
+          {
+            "path": "bench.py",
+            "line": 43,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "bench.py",
+            "line": 43,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "bench.py",
+            "line": 74,
+            "rule_id": "custom.cuda_profiler"
+          },
+          {
+            "path": "bench.py",
+            "line": 92,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "bench.py",
+            "line": 111,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "model.py",
+            "line": 282,
+            "rule_id": "perf.cuda_only_branch"
+          },
+          {
+            "path": "model.py",
+            "line": 328,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "sample.py",
+            "line": 89,
+            "rule_id": "perf.loop_tolist"
+          },
+          {
+            "path": "train.py",
+            "line": 127,
+            "rule_id": "perf.cuda_only_branch"
+          },
+          {
+            "path": "train.py",
+            "line": 129,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "train.py",
+            "line": 129,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "train.py",
+            "line": 226,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "train.py",
+            "line": 324,
+            "rule_id": "perf.loop_item"
+          }
+        ]
+      },
+      "l1_elimination_pct": 100.0,
+      "verify_after_l1": {
+        "status": "PASS",
+        "returncode": 0,
+        "metrics": {
+          "amp_dtype": "torch.bfloat16",
+          "device_type": "npu",
+          "loss": 3.4947543144226074,
+          "max_parameter_delta": 0.0020121894776821136,
+          "steps": 1,
+          "train_eval_loss": 3.478905439376831,
+          "val_eval_loss": 3.47125244140625
+        },
+        "output": "Overriding: dataset = D:\\huawei\\.venv\\m2tmp\\tmpjdi9mb5h\nOverriding: out_dir = D:\\huawei\\.venv\\m2tmp\\tmpjdi9mb5h\\out\nOverriding: compile = False\nOverriding: batch_size = 2\nOverriding: block_size = 8\nOverriding: n_layer = 1\nOverriding: n_head = 2\nOverriding: n_embd = 16\nOverriding: gradient_accumulation_steps = 1\nOverriding: max_iters = 0\nOverriding: eval_iters = 2\nOverriding: decay_lr = False\nOverriding: learning_rate = 0.002\nOverriding: dropout = 0.0\ntokens per iteration will be: 16\nfound vocab_size = 32 (inside D:\\huawei\\.venv\\m2tmp\\tmpjdi9mb5h\\meta.pkl)\nInitializing a new model from scratch\nnumber of parameters: 0.00M\nnum decayed parameter tensors: 6, with 3,712 parameters\nnum non-decayed parameter tensors: 3, with 48 parameters\nusing fused AdamW: False\nstep 0: train loss 3.4789, val loss 3.4713\niter 0: loss 3.4948, time 36.55ms, mfu -100.00%\nNPU_PORT_METRICS {\"amp_dtype\": \"torch.bfloat16\", \"device_type\": \"npu\", \"loss\": 3.4947543144226074, \"max_parameter_delta\": 0.0020121894776821136, \"steps\": 1, \"train_eval_loss\": 3.478905439376831, \"val_eval_loss\": 3.47125244140625}\nVERIFY PASS · verify_nanogpt.py · Mock NPU / CPU\n"
+      },
+      "agent": {
+        "backend": "mock",
+        "mode": "apply",
+        "files": [
+          {
+            "path": "bench.py",
+            "scopes": [
+              {
+                "scope": "get_batch",
+                "line": 38,
+                "targeted": [
+                  "perf.manual_pin"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.manual_pin",
+                    "level": "L2",
+                    "line": 43,
+                    "column": 16,
+                    "context_line": 6,
+                    "context_column": 12,
+                    "snippet": "x.pin_memory()",
+                    "recommendation": "核对输入是否已由 DataLoader 固定内存，并测量逐张量固定内存的主机开销。"
+                  },
+                  {
+                    "rule_id": "perf.manual_pin",
+                    "level": "L2",
+                    "line": 43,
+                    "column": 62,
+                    "context_line": 6,
+                    "context_column": 58,
+                    "snippet": "y.pin_memory()",
+                    "recommendation": "核对输入是否已由 DataLoader 固定内存，并测量逐张量固定内存的主机开销。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              },
+              {
+                "scope": "If",
+                "line": 67,
+                "targeted": [
+                  "custom.cuda_profiler",
+                  "perf.loop_item"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "custom.cuda_profiler",
+                    "level": "L3",
+                    "line": 74,
+                    "column": 58,
+                    "context_line": 8,
+                    "context_column": 58,
+                    "snippet": "torch.profiler.ProfilerActivity.CUDA",
+                    "recommendation": "将活动枚举与 profiler 上下文一起适配 torch_npu.profiler，并在真卡检查生成的 trace。"
+                  },
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 92,
+                    "column": 21,
+                    "context_line": 26,
+                    "context_column": 21,
+                    "snippet": "loss.item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  },
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 111,
+                    "column": 21,
+                    "context_line": 45,
+                    "context_column": 21,
+                    "snippet": "loss.item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "custom.cuda_profiler": 1,
+              "perf.loop_item": 2,
+              "perf.manual_pin": 2
+            },
+            "after": {
+              "custom.cuda_profiler": 1,
+              "perf.loop_item": 2,
+              "perf.manual_pin": 2
+            }
+          },
+          {
+            "path": "model.py",
+            "scopes": [
+              {
+                "scope": "configure_optimizers",
+                "line": 263,
+                "targeted": [
+                  "perf.cuda_only_branch"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.cuda_only_branch",
+                    "level": "L2",
+                    "line": 282,
+                    "column": 41,
+                    "context_line": 20,
+                    "context_column": 37,
+                    "snippet": "device_type == 'cuda'",
+                    "recommendation": "此分支显式选择 CUDA，例如融合优化器或页锁定传输。审查 NPU 能力后选择实现，并验证通用回退分支。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              },
+              {
+                "scope": "generate",
+                "line": 305,
+                "targeted": [
+                  "perf.loop_cat"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_cat",
+                    "level": "L2",
+                    "line": 328,
+                    "column": 19,
+                    "context_line": 24,
+                    "context_column": 15,
+                    "snippet": "torch.cat((idx, idx_next), dim=1)",
+                    "recommendation": "检查是否在每次迭代拼接增长中的张量。逐键拼接独立输入并写入新字典的模式不计入增长型拼接。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "perf.cuda_only_branch": 1,
+              "perf.loop_cat": 1
+            },
+            "after": {
+              "perf.cuda_only_branch": 1,
+              "perf.loop_cat": 1
+            }
+          },
+          {
+            "path": "sample.py",
+            "scopes": [
+              {
+                "scope": "With",
+                "line": 85,
+                "targeted": [
+                  "perf.loop_tolist"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_tolist",
+                    "level": "L2",
+                    "line": 89,
+                    "column": 26,
+                    "context_line": 5,
+                    "context_column": 26,
+                    "snippet": "y[0].tolist()",
+                    "recommendation": "若为设备张量，可先在设备侧筛选或归约，再批量转换为 Python 列表。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "perf.loop_tolist": 1
+            },
+            "after": {
+              "perf.loop_tolist": 1
+            }
+          },
+          {
+            "path": "train.py",
+            "scopes": [
+              {
+                "scope": "get_batch",
+                "line": 117,
+                "targeted": [
+                  "perf.cuda_only_branch",
+                  "perf.manual_pin"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.cuda_only_branch",
+                    "level": "L2",
+                    "line": 127,
+                    "column": 8,
+                    "context_line": 11,
+                    "context_column": 8,
+                    "snippet": "device_type == 'cuda'",
+                    "recommendation": "此分支显式选择 CUDA，例如融合优化器或页锁定传输。审查 NPU 能力后选择实现，并验证通用回退分支。"
+                  },
+                  {
+                    "rule_id": "perf.manual_pin",
+                    "level": "L2",
+                    "line": 129,
+                    "column": 16,
+                    "context_line": 13,
+                    "context_column": 16,
+                    "snippet": "x.pin_memory()",
+                    "recommendation": "核对输入是否已由 DataLoader 固定内存，并测量逐张量固定内存的主机开销。"
+                  },
+                  {
+                    "rule_id": "perf.manual_pin",
+                    "level": "L2",
+                    "line": 129,
+                    "column": 62,
+                    "context_line": 13,
+                    "context_column": 62,
+                    "snippet": "y.pin_memory()",
+                    "recommendation": "核对输入是否已由 DataLoader 固定内存，并测量逐张量固定内存的主机开销。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              },
+              {
+                "scope": "estimate_loss",
+                "line": 216,
+                "targeted": [
+                  "perf.loop_item"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 226,
+                    "column": 25,
+                    "context_line": 11,
+                    "context_column": 25,
+                    "snippet": "loss.item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  }
+                ],
+                "proposed": [
+                  "perf.loop_item"
+                ]
+              },
+              {
+                "scope": "While",
+                "line": 256,
+                "targeted": [
+                  "perf.loop_item"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 324,
+                    "column": 17,
+                    "context_line": 69,
+                    "context_column": 17,
+                    "snippet": "loss.item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "APPLIED",
+            "before": {
+              "perf.cuda_only_branch": 1,
+              "perf.loop_item": 2,
+              "perf.manual_pin": 2
+            },
+            "after": {
+              "perf.cuda_only_branch": 1,
+              "perf.loop_item": 1,
+              "perf.manual_pin": 2
+            },
+            "added_findings": {},
+            "verification": {
+              "returncode": 0,
+              "python_processes": 1,
+              "output": "Overriding: dataset = D:\\huawei\\.venv\\m2tmp\\tmpzma87_49\nOverriding: out_dir = D:\\huawei\\.venv\\m2tmp\\tmpzma87_49\\out\nOverriding: compile = False\nOverriding: batch_size = 2\nOverriding: block_size = 8\nOverriding: n_layer = 1\nOverriding: n_head = 2\nOverriding: n_embd = 16\nOverriding: gradient_accumulation_steps = 1\nOverriding: max_iters = 0\nOverriding: eval_iters = 2\nOverriding: decay_lr = False\nOverriding: learning_rate = 0.002\nOverriding: dropout = 0.0\ntokens per iteration will be: 16\nfound vocab_size = 32 (inside D:\\huawei\\.venv\\m2tmp\\tmpzma87_49\\meta.pkl)\nInitializing a new model from scratch\nnumber of parameters: 0.00M\nnum decayed parameter tensors: 6, with 3,712 parameters\nnum non-decayed parameter tensors: 3, with 48 parameters\nusing fused AdamW: False\nstep 0: train loss 3.4789, val loss 3.4713\niter 0: loss 3.4948, time 38.67ms, mfu -100.00%\nNPU_PORT_METRICS {\"amp_dtype\": \"torch.bfloat16\", \"device_type\": \"npu\", \"loss\": 3.4947543144226074, \"max_parameter_delta\": 0.0020121894776821136, \"steps\": 1, \"train_eval_loss\": 3.478905439376831, \"val_eval_loss\": 3.47125244140625}\n"
+            },
+            "diff": [
+              "--- a/train.py",
+              "+++ b/train.py",
+              "@@ -219,11 +219,32 @@",
+              "     model.eval()",
+              "     for split in ['train', 'val']:",
+              "         losses = torch.zeros(eval_iters)",
+              "+        from torch import Tensor as _npu_batch_type",
+              "+        def _npu_batch_capture(value):",
+              "+            if isinstance(value, _npu_batch_type):",
+              "+                return value.detach().reshape(()).clone()",
+              "+            return value.item()",
+              "+        def _npu_batch_by_device(value):",
+              "+            return (value.device, value.dtype) if isinstance(value, _npu_batch_type) else None",
+              "+        _npu_batch_values = []",
+              "         for k in range(eval_iters):",
+              "             X, Y = get_batch(split)",
+              "             with ctx:",
+              "                 logits, loss = model(X, Y)",
+              "-            losses[k] = loss.item()",
+              "+            _npu_batch_values.append(_npu_batch_capture(loss))",
+              "+        if _npu_batch_values:",
+              "+            from itertools import groupby as _npu_batch_groups",
+              "+            from torch import stack as _npu_batch_stack",
+              "+            _npu_batch_offset = 0",
+              "+            for _npu_batch_key, _npu_batch_group in _npu_batch_groups(_npu_batch_values, key=_npu_batch_by_device):",
+              "+                if _npu_batch_key is None:",
+              "+                    for _npu_batch_tensor in _npu_batch_group:",
+              "+                        losses[_npu_batch_offset] = _npu_batch_tensor",
+              "+                        _npu_batch_offset += 1",
+              "+                    continue",
+              "+                _npu_batch_tensor = _npu_batch_stack(tuple(_npu_batch_group))",
+              "+                losses[_npu_batch_offset:_npu_batch_offset + len(_npu_batch_tensor)].copy_(_npu_batch_tensor)",
+              "+                _npu_batch_offset += len(_npu_batch_tensor)",
+              "         out[split] = losses.mean()",
+              "     model.train()",
+              "     return out"
+            ]
+          }
+        ],
+        "summary": {
+          "SKIPPED": 3,
+          "APPLIED": 1
+        }
+      },
+      "after_agent": {
+        "files_scanned": 15,
+        "files_with_findings": 4,
+        "total_findings": 12,
+        "counts": {
+          "L1": 0,
+          "L2": 11,
+          "L3": 1
+        },
+        "complexity_score": 41,
+        "error_count": 0,
+        "lines_scanned": 1244,
+        "score_per_kloc": 32.958,
+        "l3_blocking_files": 1,
+        "score_by_level": {
+          "L1": 0,
+          "L2": 33,
+          "L3": 8
+        },
+        "by_rule": {
+          "perf.manual_pin": 4,
+          "custom.cuda_profiler": 1,
+          "perf.loop_item": 3,
+          "perf.cuda_only_branch": 2,
+          "perf.loop_cat": 1,
+          "perf.loop_tolist": 1
+        },
+        "findings": [
+          {
+            "path": "bench.py",
+            "line": 43,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "bench.py",
+            "line": 43,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "bench.py",
+            "line": 74,
+            "rule_id": "custom.cuda_profiler"
+          },
+          {
+            "path": "bench.py",
+            "line": 92,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "bench.py",
+            "line": 111,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "model.py",
+            "line": 282,
+            "rule_id": "perf.cuda_only_branch"
+          },
+          {
+            "path": "model.py",
+            "line": 328,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "sample.py",
+            "line": 89,
+            "rule_id": "perf.loop_tolist"
+          },
+          {
+            "path": "train.py",
+            "line": 127,
+            "rule_id": "perf.cuda_only_branch"
+          },
+          {
+            "path": "train.py",
+            "line": 129,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "train.py",
+            "line": 129,
+            "rule_id": "perf.manual_pin"
+          },
+          {
+            "path": "train.py",
+            "line": 345,
+            "rule_id": "perf.loop_item"
+          }
+        ]
+      },
+      "verify_final": {
+        "status": "PASS",
+        "returncode": 0,
+        "metrics": {
+          "amp_dtype": "torch.bfloat16",
+          "device_type": "npu",
+          "loss": 3.4947543144226074,
+          "max_parameter_delta": 0.0020121894776821136,
+          "steps": 1,
+          "train_eval_loss": 3.478905439376831,
+          "val_eval_loss": 3.47125244140625
+        },
+        "output": "Overriding: dataset = D:\\huawei\\.venv\\m2tmp\\tmplcolqtq_\nOverriding: out_dir = D:\\huawei\\.venv\\m2tmp\\tmplcolqtq_\\out\nOverriding: compile = False\nOverriding: batch_size = 2\nOverriding: block_size = 8\nOverriding: n_layer = 1\nOverriding: n_head = 2\nOverriding: n_embd = 16\nOverriding: gradient_accumulation_steps = 1\nOverriding: max_iters = 0\nOverriding: eval_iters = 2\nOverriding: decay_lr = False\nOverriding: learning_rate = 0.002\nOverriding: dropout = 0.0\ntokens per iteration will be: 16\nfound vocab_size = 32 (inside D:\\huawei\\.venv\\m2tmp\\tmplcolqtq_\\meta.pkl)\nInitializing a new model from scratch\nnumber of parameters: 0.00M\nnum decayed parameter tensors: 6, with 3,712 parameters\nnum non-decayed parameter tensors: 3, with 48 parameters\nusing fused AdamW: False\nstep 0: train loss 3.4789, val loss 3.4713\niter 0: loss 3.4948, time 25.74ms, mfu -100.00%\nNPU_PORT_METRICS {\"amp_dtype\": \"torch.bfloat16\", \"device_type\": \"npu\", \"loss\": 3.4947543144226074, \"max_parameter_delta\": 0.0020121894776821136, \"steps\": 1, \"train_eval_loss\": 3.478905439376831, \"val_eval_loss\": 3.47125244140625}\nVERIFY PASS · verify_nanogpt.py · Mock NPU / CPU\n"
+      },
+      "verification_comparison": {
+        "absolute_deltas": {
+          "loss": 0.0,
+          "max_parameter_delta": 0.0,
+          "train_eval_loss": 0.0,
+          "val_eval_loss": 0.0
+        },
+        "atol": 1e-06,
+        "passed": true
+      }
+    },
+    {
+      "name": "BLIP",
+      "commit": "48211a1594f1321b00f14c9f7a5b4813144b2fb9",
+      "subdir": "models",
+      "notes": [
+        "BLIP 用 multinomial(...).item() 立即索引负样本，保留此处读取。vit.py 构造随机深度参数时可将整条向量一次转成列表。"
+      ],
+      "status": "PASS",
+      "revision": {
+        "source": "local clone",
+        "shallow": false,
+        "commit": "48211a1594f1321b00f14c9f7a5b4813144b2fb9",
+        "tree": "dff8f4d05dcdb5851f227ec0de8338a2285a7a88",
+        "url": "https://github.com/salesforce/BLIP.git",
+        "subdir": "models"
+      },
+      "before": {
+        "files_scanned": 10,
+        "files_with_findings": 3,
+        "total_findings": 9,
+        "counts": {
+          "L1": 0,
+          "L2": 9,
+          "L3": 0
+        },
+        "complexity_score": 27,
+        "error_count": 0,
+        "lines_scanned": 3364,
+        "score_per_kloc": 8.026,
+        "l3_blocking_files": 0,
+        "score_by_level": {
+          "L1": 0,
+          "L2": 27,
+          "L3": 0
+        },
+        "by_rule": {
+          "perf.loop_item": 7,
+          "perf.loop_cat": 2
+        },
+        "findings": [
+          {
+            "path": "blip_pretrain.py",
+            "line": 163,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_pretrain.py",
+            "line": 171,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 158,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 169,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 189,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 197,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "vit.py",
+            "line": 153,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "vit.py",
+            "line": 268,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "vit.py",
+            "line": 270,
+            "rule_id": "perf.loop_cat"
+          }
+        ]
+      },
+      "patch_seconds": 9.8513,
+      "patch_output": "APPLY · 10 Python 文件 · 0 个文件有改动",
+      "after_l1": {
+        "files_scanned": 10,
+        "files_with_findings": 3,
+        "total_findings": 9,
+        "counts": {
+          "L1": 0,
+          "L2": 9,
+          "L3": 0
+        },
+        "complexity_score": 27,
+        "error_count": 0,
+        "lines_scanned": 3364,
+        "score_per_kloc": 8.026,
+        "l3_blocking_files": 0,
+        "score_by_level": {
+          "L1": 0,
+          "L2": 27,
+          "L3": 0
+        },
+        "by_rule": {
+          "perf.loop_item": 7,
+          "perf.loop_cat": 2
+        },
+        "findings": [
+          {
+            "path": "blip_pretrain.py",
+            "line": 163,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_pretrain.py",
+            "line": 171,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 158,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 169,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 189,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 197,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "vit.py",
+            "line": 153,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "vit.py",
+            "line": 268,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "vit.py",
+            "line": 270,
+            "rule_id": "perf.loop_cat"
+          }
+        ]
+      },
+      "l1_elimination_pct": null,
+      "verify_after_l1": {
+        "status": "NOT_CONFIGURED"
+      },
+      "agent": {
+        "backend": "mock",
+        "mode": "apply",
+        "files": [
+          {
+            "path": "blip_pretrain.py",
+            "scopes": [
+              {
+                "scope": "forward",
+                "line": 97,
+                "targeted": [
+                  "perf.loop_item"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 163,
+                    "column": 23,
+                    "context_line": 67,
+                    "context_column": 19,
+                    "snippet": "torch.multinomial(weights_t2i[b], 1).item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  },
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 171,
+                    "column": 23,
+                    "context_line": 75,
+                    "context_column": 19,
+                    "snippet": "torch.multinomial(weights_i2t[b], 1).item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "perf.loop_item": 2
+            },
+            "after": {
+              "perf.loop_item": 2
+            }
+          },
+          {
+            "path": "blip_retrieval.py",
+            "scopes": [
+              {
+                "scope": "forward",
+                "line": 72,
+                "targeted": [
+                  "perf.loop_item"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 158,
+                    "column": 27,
+                    "context_line": 87,
+                    "context_column": 23,
+                    "snippet": "torch.multinomial(weights_t2i[b], 1).item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  },
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 169,
+                    "column": 27,
+                    "context_line": 98,
+                    "context_column": 23,
+                    "snippet": "torch.multinomial(weights_i2t[b], 1).item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  },
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 189,
+                    "column": 27,
+                    "context_line": 118,
+                    "context_column": 23,
+                    "snippet": "torch.multinomial(weights_t2i[b], 1).item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  },
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 197,
+                    "column": 27,
+                    "context_line": 126,
+                    "context_column": 23,
+                    "snippet": "torch.multinomial(weights_i2t[b], 1).item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "perf.loop_item": 4
+            },
+            "after": {
+              "perf.loop_item": 4
+            }
+          },
+          {
+            "path": "vit.py",
+            "scopes": [
+              {
+                "scope": "__init__",
+                "line": 118,
+                "targeted": [
+                  "perf.loop_item"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_item",
+                    "level": "L2",
+                    "line": 153,
+                    "column": 16,
+                    "context_line": 36,
+                    "context_column": 12,
+                    "snippet": "x.item()",
+                    "recommendation": "若接收者是设备张量，每次读取 Python 标量都可能等待设备。优先在设备上累计，再按日志周期取值。"
+                  }
+                ],
+                "proposed": [
+                  "perf.loop_item"
+                ]
+              },
+              {
+                "scope": "_load_weights",
+                "line": 201,
+                "targeted": [
+                  "perf.loop_cat"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_cat",
+                    "level": "L2",
+                    "line": 268,
+                    "column": 37,
+                    "context_line": 68,
+                    "context_column": 37,
+                    "snippet": "torch.cat([\n    _n2p(w[f'{mha_prefix}{n}/kernel'], t=False).flatten(1).T for n in ('query', 'key', 'value')])",
+                    "recommendation": "检查是否在每次迭代拼接增长中的张量。逐键拼接独立输入并写入新字典的模式不计入增长型拼接。"
+                  },
+                  {
+                    "rule_id": "perf.loop_cat",
+                    "level": "L2",
+                    "line": 270,
+                    "column": 35,
+                    "context_line": 70,
+                    "context_column": 35,
+                    "snippet": "torch.cat([\n    _n2p(w[f'{mha_prefix}{n}/bias'], t=False).reshape(-1) for n in ('query', 'key', 'value')])",
+                    "recommendation": "检查是否在每次迭代拼接增长中的张量。逐键拼接独立输入并写入新字典的模式不计入增长型拼接。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "APPLIED",
+            "before": {
+              "perf.loop_cat": 2,
+              "perf.loop_item": 1
+            },
+            "after": {
+              "perf.loop_cat": 2,
+              "perf.loop_item": 0
+            },
+            "added_findings": {},
+            "diff": [
+              "--- a/vit.py",
+              "+++ b/vit.py",
+              "@@ -150,7 +150,7 @@",
+              "         self.pos_embed = nn.Parameter(torch.zeros(1, num_patches + 1, embed_dim))",
+              "         self.pos_drop = nn.Dropout(p=drop_rate)",
+              " ",
+              "-        dpr = [x.item() for x in torch.linspace(0, drop_path_rate, depth)]  # stochastic depth decay rule",
+              "+        dpr = torch.linspace(0, drop_path_rate, depth).tolist()  # stochastic depth decay rule",
+              "         self.blocks = nn.ModuleList([",
+              "             Block(",
+              "                 dim=embed_dim, num_heads=num_heads, mlp_ratio=mlp_ratio, qkv_bias=qkv_bias, qk_scale=qk_scale,"
+            ]
+          }
+        ],
+        "summary": {
+          "SKIPPED": 2,
+          "APPLIED": 1
+        }
+      },
+      "after_agent": {
+        "files_scanned": 10,
+        "files_with_findings": 3,
+        "total_findings": 8,
+        "counts": {
+          "L1": 0,
+          "L2": 8,
+          "L3": 0
+        },
+        "complexity_score": 24,
+        "error_count": 0,
+        "lines_scanned": 3364,
+        "score_per_kloc": 7.134,
+        "l3_blocking_files": 0,
+        "score_by_level": {
+          "L1": 0,
+          "L2": 24,
+          "L3": 0
+        },
+        "by_rule": {
+          "perf.loop_item": 6,
+          "perf.loop_cat": 2
+        },
+        "findings": [
+          {
+            "path": "blip_pretrain.py",
+            "line": 163,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_pretrain.py",
+            "line": 171,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 158,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 169,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 189,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "blip_retrieval.py",
+            "line": 197,
+            "rule_id": "perf.loop_item"
+          },
+          {
+            "path": "vit.py",
+            "line": 268,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "vit.py",
+            "line": 270,
+            "rule_id": "perf.loop_cat"
+          }
+        ]
+      },
+      "verify_final": {
+        "status": "NOT_CONFIGURED"
+      }
+    },
+    {
+      "name": "generative-models",
+      "commit": "45c443b316737a4ab6e40413d7794a7f5657c19f",
+      "subdir": "sgm/modules/diffusionmodules",
+      "notes": [
+        "guiders.py 按字典键独立拼接两个条件批次，已排除这类增长型拼接误报。xFormers 注意力仍待适配。"
+      ],
+      "status": "PASS",
+      "revision": {
+        "source": "local clone",
+        "shallow": false,
+        "commit": "45c443b316737a4ab6e40413d7794a7f5657c19f",
+        "tree": "018db020057abcbe327e6861cef53fb9a8ca4990",
+        "url": "https://github.com/Stability-AI/generative-models.git",
+        "subdir": "sgm/modules/diffusionmodules"
+      },
+      "before": {
+        "files_scanned": 14,
+        "files_with_findings": 4,
+        "total_findings": 11,
+        "counts": {
+          "L1": 6,
+          "L2": 3,
+          "L3": 2
+        },
+        "complexity_score": 23,
+        "error_count": 0,
+        "lines_scanned": 3107,
+        "score_per_kloc": 7.403,
+        "l3_blocking_files": 1,
+        "score_by_level": {
+          "L1": 6,
+          "L2": 9,
+          "L3": 8
+        },
+        "by_rule": {
+          "custom.xformers": 2,
+          "perf.loop_cat": 2,
+          "tensor.cuda": 2,
+          "device.keyword": 1,
+          "device.binding": 1,
+          "perf.float64": 1,
+          "amp.cuda_autocast": 2
+        },
+        "findings": [
+          {
+            "path": "model.py",
+            "line": 12,
+            "rule_id": "custom.xformers"
+          },
+          {
+            "path": "model.py",
+            "line": 13,
+            "rule_id": "custom.xformers"
+          },
+          {
+            "path": "model.py",
+            "line": 465,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "openaimodel.py",
+            "line": 997,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "openaimodel.py",
+            "line": 1244,
+            "rule_id": "tensor.cuda"
+          },
+          {
+            "path": "openaimodel.py",
+            "line": 1259,
+            "rule_id": "tensor.cuda"
+          },
+          {
+            "path": "openaimodel.py",
+            "line": 1260,
+            "rule_id": "device.keyword"
+          },
+          {
+            "path": "sampling.py",
+            "line": 31,
+            "rule_id": "device.binding"
+          },
+          {
+            "path": "util.py",
+            "line": 28,
+            "rule_id": "perf.float64"
+          },
+          {
+            "path": "util.py",
+            "line": 126,
+            "rule_id": "amp.cuda_autocast"
+          },
+          {
+            "path": "util.py",
+            "line": 188,
+            "rule_id": "amp.cuda_autocast"
+          }
+        ]
+      },
+      "patch_seconds": 9.5274,
+      "patch_output": "APPLY · 14 Python 文件 · 3 个文件有改动",
+      "after_l1": {
+        "files_scanned": 14,
+        "files_with_findings": 3,
+        "total_findings": 5,
+        "counts": {
+          "L1": 0,
+          "L2": 3,
+          "L3": 2
+        },
+        "complexity_score": 17,
+        "error_count": 0,
+        "lines_scanned": 3110,
+        "score_per_kloc": 5.466,
+        "l3_blocking_files": 1,
+        "score_by_level": {
+          "L1": 0,
+          "L2": 9,
+          "L3": 8
+        },
+        "by_rule": {
+          "custom.xformers": 2,
+          "perf.loop_cat": 2,
+          "perf.float64": 1
+        },
+        "findings": [
+          {
+            "path": "model.py",
+            "line": 12,
+            "rule_id": "custom.xformers"
+          },
+          {
+            "path": "model.py",
+            "line": 13,
+            "rule_id": "custom.xformers"
+          },
+          {
+            "path": "model.py",
+            "line": 465,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "openaimodel.py",
+            "line": 998,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "util.py",
+            "line": 29,
+            "rule_id": "perf.float64"
+          }
+        ]
+      },
+      "l1_elimination_pct": 100.0,
+      "verify_after_l1": {
+        "status": "NOT_CONFIGURED"
+      },
+      "agent": {
+        "backend": "mock",
+        "mode": "apply",
+        "files": [
+          {
+            "path": "model.py",
+            "scopes": [
+              {
+                "scope": "Try",
+                "line": 11,
+                "targeted": [
+                  "custom.xformers"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "custom.xformers",
+                    "level": "L3",
+                    "line": 12,
+                    "column": 12,
+                    "context_line": 2,
+                    "context_column": 12,
+                    "snippet": "import xformers",
+                    "recommendation": "列出实际调用的 xFormers 内核，逐一对照 NPU 实现的 dtype、布局和反向支持。"
+                  },
+                  {
+                    "rule_id": "custom.xformers",
+                    "level": "L3",
+                    "line": 13,
+                    "column": 12,
+                    "context_line": 3,
+                    "context_column": 12,
+                    "snippet": "import xformers.ops",
+                    "recommendation": "列出实际调用的 xFormers 内核，逐一对照 NPU 实现的 dtype、布局和反向支持。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              },
+              {
+                "scope": "forward",
+                "line": 429,
+                "targeted": [
+                  "perf.loop_cat"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_cat",
+                    "level": "L2",
+                    "line": 465,
+                    "column": 21,
+                    "context_line": 37,
+                    "context_column": 17,
+                    "snippet": "torch.cat([h, hs.pop()], dim=1)",
+                    "recommendation": "检查是否在每次迭代拼接增长中的张量。逐键拼接独立输入并写入新字典的模式不计入增长型拼接。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "custom.xformers": 2,
+              "perf.loop_cat": 1
+            },
+            "after": {
+              "custom.xformers": 2,
+              "perf.loop_cat": 1
+            }
+          },
+          {
+            "path": "openaimodel.py",
+            "scopes": [
+              {
+                "scope": "forward",
+                "line": 971,
+                "targeted": [
+                  "perf.loop_cat"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.loop_cat",
+                    "level": "L2",
+                    "line": 998,
+                    "column": 17,
+                    "context_line": 28,
+                    "context_column": 13,
+                    "snippet": "th.cat([h, hs.pop()], dim=1)",
+                    "recommendation": "检查是否在每次迭代拼接增长中的张量。逐键拼接独立输入并写入新字典的模式不计入增长型拼接。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "perf.loop_cat": 1
+            },
+            "after": {
+              "perf.loop_cat": 1
+            }
+          },
+          {
+            "path": "util.py",
+            "scopes": [
+              {
+                "scope": "make_beta_schedule",
+                "line": 20,
+                "targeted": [
+                  "perf.float64"
+                ],
+                "findings": [
+                  {
+                    "rule_id": "perf.float64",
+                    "level": "L2",
+                    "line": 29,
+                    "column": 71,
+                    "context_line": 10,
+                    "context_column": 71,
+                    "snippet": "torch.float64",
+                    "recommendation": "按目标卡、算子及 CANN 版本核对 FP64 支持。需要降精度时，以原始 FP64 结果验证误差。"
+                  }
+                ],
+                "skipped": "No semantics-preserving mock template for this use (indices, immediate scalar consumer or unsupported API)."
+              }
+            ],
+            "status": "SKIPPED",
+            "before": {
+              "perf.float64": 1
+            },
+            "after": {
+              "perf.float64": 1
+            }
+          }
+        ],
+        "summary": {
+          "SKIPPED": 3
+        }
+      },
+      "after_agent": {
+        "files_scanned": 14,
+        "files_with_findings": 3,
+        "total_findings": 5,
+        "counts": {
+          "L1": 0,
+          "L2": 3,
+          "L3": 2
+        },
+        "complexity_score": 17,
+        "error_count": 0,
+        "lines_scanned": 3110,
+        "score_per_kloc": 5.466,
+        "l3_blocking_files": 1,
+        "score_by_level": {
+          "L1": 0,
+          "L2": 9,
+          "L3": 8
+        },
+        "by_rule": {
+          "custom.xformers": 2,
+          "perf.loop_cat": 2,
+          "perf.float64": 1
+        },
+        "findings": [
+          {
+            "path": "model.py",
+            "line": 12,
+            "rule_id": "custom.xformers"
+          },
+          {
+            "path": "model.py",
+            "line": 13,
+            "rule_id": "custom.xformers"
+          },
+          {
+            "path": "model.py",
+            "line": 465,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "openaimodel.py",
+            "line": 998,
+            "rule_id": "perf.loop_cat"
+          },
+          {
+            "path": "util.py",
+            "line": 29,
+            "rule_id": "perf.float64"
+          }
+        ]
+      },
+      "verify_final": {
+        "status": "NOT_CONFIGURED"
+      }
+    }
+  ]
+}

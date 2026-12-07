@@ -1,0 +1,2 @@
+recursive-include tests *.py *.cu *.cuh
+include benchmarks/eval_metrics.py benchmarks/verify_nanogpt.py benchmarks/targets.yaml

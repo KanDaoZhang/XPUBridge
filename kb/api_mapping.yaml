@@ -1,0 +1,336 @@
+# Sources: Ascend Extension for PyTorch API reference and torch_npu/contrib/transfer_to_npu.py.
+# Each symbol replacement assumes that torch_npu is imported in the migrated program.
+- id: cuda.is_bf16_supported
+  pattern: torch.cuda.is_bf16_supported
+  no_args: true
+  replacement: torch.npu.is_bf16_supported
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 在 NPU 上查询 BF16 能力；无参探测适用于 nanoGPT 等训练入口。
+- id: precision.conv_tf32
+  pattern: torch.backends.cudnn.allow_tf32
+  replacement: torch.npu.conv.allow_hf32
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 将卷积精度选项映射为昇腾卷积 HF32 开关并在真卡对比误差。
+- id: dist.backend_binding
+  kind: device
+  pattern: backend = nccl
+  replacement: hccl
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 将命名为 backend 的通信后端配置值从 NCCL 改为 HCCL。
+- id: device.type_binding
+  kind: device
+  pattern: device_type = …
+  replacement: npu
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 统一 AMP 等调用使用的设备类型配置。
+- id: device.membership
+  kind: device
+  pattern: cuda in device
+  replacement: npu
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 在设备描述字符串中识别 NPU 类型，保留原条件表达式。
+- id: cuda.is_available
+  pattern: torch.cuda.is_available
+  replacement: torch.npu.is_available
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 用 NPU 可用性选择昇腾执行分支。
+- id: cuda.is_initialized
+  pattern: torch.cuda.is_initialized
+  replacement: torch.npu.is_initialized
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 查询当前进程的 NPU 运行时初始化状态。
+- id: cuda.device_count
+  pattern: torch.cuda.device_count
+  replacement: torch.npu.device_count
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 按当前进程可见的 NPU 数量分配任务。
+- id: cuda.current_device
+  pattern: torch.cuda.current_device
+  replacement: torch.npu.current_device
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 读取当前 NPU 的逻辑编号。
+- id: cuda.set_device
+  pattern: torch.cuda.set_device
+  replacement: torch.npu.set_device
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 按本地进程编号设置 NPU。若参数含 CUDA 设备字符串，也需迁移设备名。
+- id: cuda.get_device_name
+  pattern: torch.cuda.get_device_name
+  replacement: torch.npu.get_device_name
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 读取昇腾设备名称，并复核依赖 GPU 型号的分支。
+- id: cuda.synchronize
+  pattern: torch.cuda.synchronize
+  replacement: torch.npu.synchronize
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 在 NPU 上等待设备完成工作，保留原有计时或同步边界。
+- id: cuda.empty_cache
+  pattern: torch.cuda.empty_cache
+  replacement: torch.npu.empty_cache
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 释放 NPU 分配器中可回收的缓存块。
+- id: cuda.memory_allocated
+  pattern: torch.cuda.memory_allocated
+  replacement: torch.npu.memory_allocated
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 统计当前张量占用的 NPU 内存。
+- id: cuda.max_memory_allocated
+  pattern: torch.cuda.max_memory_allocated
+  replacement: torch.npu.max_memory_allocated
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 读取 NPU 张量内存峰值。
+- id: cuda.memory_reserved
+  pattern: torch.cuda.memory_reserved
+  replacement: torch.npu.memory_reserved
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 读取 NPU 缓存分配器保留的内存。
+- id: cuda.max_memory_reserved
+  pattern: torch.cuda.max_memory_reserved
+  replacement: torch.npu.max_memory_reserved
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 读取 NPU 缓存分配器的保留内存峰值。
+- id: cuda.reset_peak_memory_stats
+  pattern: torch.cuda.reset_peak_memory_stats
+  replacement: torch.npu.reset_peak_memory_stats
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 在待测区间起点重置 NPU 分配器峰值统计。
+- id: cuda.memory_stats
+  pattern: torch.cuda.memory_stats
+  replacement: torch.npu.memory_stats
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 改用 NPU 分配器统计，并核对监控代码读取的指标键。
+- id: cuda.current_stream
+  pattern: torch.cuda.current_stream
+  replacement: torch.npu.current_stream
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 取得当前线程在指定 NPU 上的执行流。
+- id: cuda.default_stream
+  pattern: torch.cuda.default_stream
+  replacement: torch.npu.default_stream
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 获取对应 NPU 的默认执行流。
+- id: cuda.stream_context
+  pattern: torch.cuda.stream
+  replacement: torch.npu.stream
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 将该上下文切换到传入的 NPU 执行流。
+- id: cuda.stream
+  pattern: torch.cuda.Stream
+  replacement: torch.npu.Stream
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 创建 NPU 执行流，并核对目标平台支持的优先级。
+- id: cuda.event
+  pattern: torch.cuda.Event
+  replacement: torch.npu.Event
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 创建 NPU 事件，按部署版本核对计时或进程间共享参数。
+- id: cuda.manual_seed
+  pattern: torch.cuda.manual_seed
+  replacement: torch.npu.manual_seed
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 设置当前 NPU 的随机种子，跨设备比较时单独验证数值结果。
+- id: cuda.manual_seed_all
+  pattern: torch.cuda.manual_seed_all
+  replacement: torch.npu.manual_seed_all
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 设置所有可见 NPU 的随机种子。
+- id: cuda.get_rng_state
+  pattern: torch.cuda.get_rng_state
+  replacement: torch.npu.get_rng_state
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 保存 NPU 生成器状态，恢复时使用匹配的 NPU 生成器。
+- id: cuda.set_rng_state
+  pattern: torch.cuda.set_rng_state
+  replacement: torch.npu.set_rng_state
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 从同一后端生成的状态恢复 NPU 随机数生成器。
+- id: amp.cuda_autocast
+  pattern: torch.cuda.amp.autocast
+  replacement: torch.amp.autocast
+  prepend_device: npu
+  positional_keywords: [enabled, dtype, cache_enabled]
+  fix_mode: rewrite_call
+  level: L1
+  auto_fixable: true
+  note: 切换混合精度上下文，按目标卡确认 FP16 或 BF16 的适用性。
+- id: amp.cuda_scaler
+  pattern: torch.cuda.amp.GradScaler
+  replacement: torch.amp.GradScaler
+  prepend_device: npu
+  fix_mode: rewrite_call
+  level: L1
+  auto_fixable: true
+  note: 使用 NPU 梯度缩放器，迁移后对比溢出次数和损失曲线。
+- id: amp.autocast_device
+  kind: argument
+  pattern: torch.amp.autocast
+  aliases: [torch.autocast]
+  argument: {name: device_type, position: 0, equals: cuda}
+  replacement: "'npu'"
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 将 autocast 的设备类型字面量改为 npu。
+- id: amp.scaler_device
+  kind: argument
+  pattern: torch.amp.GradScaler
+  argument: {name: device, position: 0, equals: cuda}
+  replacement: "'npu'"
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 在提供统一 AMP API 的 PyTorch 版本中，将缩放器的设备参数改为 npu。
+- id: dist.init_nccl
+  kind: argument
+  pattern: torch.distributed.init_process_group
+  argument: {name: backend, position: 0, equals: nccl}
+  replacement: "'hccl'"
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 将进程组后端改为 hccl，并在各进程中加载 torch_npu。
+- id: dist.group_nccl
+  kind: argument
+  pattern: torch.distributed.new_group
+  argument: {name: backend, position: 2, equals: nccl}
+  replacement: "'hccl'"
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 将该子进程组的通信后端改为 hccl。
+- id: dist.backend_nccl
+  pattern: torch.distributed.Backend.NCCL
+  aliases: [torch.distributed.distributed_c10d.Backend.NCCL]
+  replacement: "'hccl'"
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 将显式 NCCL 后端常量替换为 HCCL 后端名，并确认各进程已加载 torch_npu。
+- id: import.cuda
+  kind: namespace
+  pattern: torch.cuda
+  replacement: torch.npu
+  fix_mode: rewrite_import
+  level: L1
+  auto_fixable: true
+  note: 将已覆盖的 CUDA 导入迁移到 NPU 后端，并保留局部别名。
+- id: import.cuda_amp
+  kind: namespace
+  pattern: torch.cuda.amp
+  replacement: torch.amp
+  fix_mode: rewrite_import
+  level: L1
+  auto_fixable: true
+  note: 将已覆盖的混合精度导入迁移到 torch.amp，调用处显式选择 npu。
+- id: tensor.cuda
+  kind: method
+  pattern: .cuda
+  replacement: .npu
+  fix_mode: rewrite_call
+  level: L1
+  auto_fixable: true
+  note: 将张量或模型的设备转移方法改为 npu，保留设备编号与关键字参数。
+- id: device.to
+  kind: device
+  pattern: .to
+  replacement: npu
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 将 to 的 CUDA 设备前缀改为 npu，保留设备索引或格式化表达式。
+- id: device.keyword
+  kind: device
+  pattern: device=
+  replacement: npu
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 迁移设备关键字中的 CUDA 字面量，并保留索引。
+- id: device.constructor
+  kind: device
+  pattern: torch.device
+  replacement: npu
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 迁移设备构造器中的设备类型，并保留索引。
+- id: device.binding
+  kind: device
+  pattern: "device = …"
+  replacement: npu
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 迁移名为 device 的变量、实例字段或参数默认值中的设备字面量。
+- id: precision.matmul_tf32
+  pattern: torch.backends.cuda.matmul.allow_tf32
+  replacement: torch.npu.matmul.allow_hf32
+  fix_mode: rewrite_attr
+  level: L1
+  auto_fixable: true
+  note: 将矩阵乘精度开关映射为 HF32，在目标卡上复核数值误差。
+
+- id: device.loader_pin_memory
+  kind: device
+  pattern: DataLoader.pin_memory_device
+  replacement: npu
+  fix_mode: rewrite_arg
+  level: L1
+  auto_fixable: true
+  note: 迁移显式指定的页锁定设备。按部署版本验证 DataLoader 的主机传输行为。

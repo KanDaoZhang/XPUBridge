@@ -1,0 +1,46 @@
+- id: custom.cuda_profiler
+  pattern: torch.profiler.ProfilerActivity.CUDA
+  level: L3
+  auto_fixable: false
+  note: 将活动枚举与 profiler 上下文一起适配 torch_npu.profiler，并在真卡检查生成的 trace。
+- id: custom.flash_attn
+  kind: import
+  pattern: flash_attn
+  level: L3
+  auto_fixable: false
+  note: 核对布局、掩码、变长和反向接口。离线 SDPA 模板采用 FlashAttention 2.1 起的稠密右下因果对齐语义。
+- id: custom.xformers
+  kind: import
+  pattern: xformers
+  level: L3
+  auto_fixable: false
+  note: 列出实际调用的 xFormers 内核，逐一对照 NPU 实现的 dtype、布局和反向支持。
+- id: custom.triton_jit
+  pattern: triton.jit
+  level: L3
+  auto_fixable: false
+  note: 在 Triton-Ascend 上验证该内核的指令、内存布局和块大小，再与参考实现比较。
+- id: custom.cpp_extension
+  kind: import
+  pattern: torch.utils.cpp_extension
+  level: L3
+  auto_fixable: false
+  note: 核对扩展的源文件和编译参数。区分纯 CPU 扩展、CUDA 内核和可直接复用的绑定。
+- id: custom.cuda_extension
+  kind: setup_call
+  pattern: torch.utils.cpp_extension.CUDAExtension
+  level: L3
+  auto_fixable: false
+  note: 此构建目标使用 CUDA 工具链。拆分主机绑定与设备代码，配置昇腾工具链并验证扩展加载。
+- id: custom.cuda_source
+  kind: file
+  pattern: .cu
+  level: L3
+  auto_fixable: false
+  note: 清点 CUDA 内核、运行时调用及启动配置，评估现有 NPU 算子或 Ascend C 实现。
+- id: custom.cuda_header
+  kind: file
+  pattern: .cuh
+  level: L3
+  auto_fixable: false
+  note: 核对头文件里的设备函数、宏与模板，追踪引用它的编译单元并验证移植结果。

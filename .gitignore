@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+wheels/
+benchmarks/checkouts/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+.npu-port-web/
+web/frontend/node_modules/
+web/frontend/dist/

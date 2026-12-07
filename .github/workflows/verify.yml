@@ -1,0 +1,48 @@
+name: Verify distribution
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install development tools and CPU verification runtime
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[dev,verify]'
+      - name: Check source and tests
+        run: |
+          ruff check . && ruff format --check .
+          mypy src/
+          pytest -v --cov=src --cov-fail-under=90
+      - name: Build and exercise the installed package
+        shell: bash
+        run: |
+          python -m build
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          source "$RUNNER_TEMP/wheel-env/bin/activate"
+          python -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -c "import importlib.util; assert importlib.util.find_spec('torch') is None"
+          npu-port --version
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          wheel=( "$GITHUB_WORKSPACE"/dist/*.whl )
+          python -m pip install "${wheel[0]}[verify]"
+          for target in ascend rocm; do
+            npu-port patch "$GITHUB_WORKSPACE/tests/fixtures/one_step" --target "$target" --apply --output-dir "$target"
+            npu-port patch "$target" --target "$target" > replay.txt
+            if grep -q '^--- ' replay.txt; then exit 1; fi
+            npu-port verify "$target/train.py" --target "$target"
+            for format in sarif html; do
+              npu-port scan "$target" --target "$target" --format "$format" --output "$target.$format"
+            done
+          done
+          python -m pip check

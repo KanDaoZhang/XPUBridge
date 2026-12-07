@@ -1,0 +1,25 @@
+targets:
+  - name: nanoGPT
+    local_path: checkouts/nanoGPT
+    url: https://github.com/karpathy/nanoGPT.git
+    commit: 3adf61e154c3fe3fca428ad6bc3818b27a3b8291
+    subdir: "."
+    verify_script: verify_nanogpt.py
+    compare_metrics: [loss, max_parameter_delta, train_eval_loss, val_eval_loss]
+    atol: 0.000001
+    notes:
+      - "train.py 通过配置变量传递 NCCL，启动时探测 BF16，并从设备字符串推导 AMP 的设备类型。"
+      - "仅对 CUDA 启用的页锁定传输和融合 AdamW 在 NPU 分支沿用上游通用回退。bench.py 的 CUDA profiler 单独计为 L3。"
+      - "无卡用例直接执行上游 train.py，以合成 token、一个 Transformer 块、BF16 autocast 和 AdamW 完成一步更新。DDP、编译、采样和 profiler 路径未执行。"
+  - name: BLIP
+    url: https://github.com/salesforce/BLIP.git
+    commit: 48211a1594f1321b00f14c9f7a5b4813144b2fb9
+    subdir: models
+    notes:
+      - "BLIP 用 multinomial(...).item() 立即索引负样本，保留此处读取。vit.py 构造随机深度参数时可将整条向量一次转成列表。"
+  - name: generative-models
+    url: https://github.com/Stability-AI/generative-models.git
+    commit: 45c443b316737a4ab6e40413d7794a7f5657c19f
+    subdir: sgm/modules/diffusionmodules
+    notes:
+      - "guiders.py 按字典键独立拼接两个条件批次，已排除这类增长型拼接误报。xFormers 注意力仍待适配。"
