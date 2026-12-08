@@ -100,7 +100,7 @@ def test_benchmark_pinned_snapshot_and_zero_denominator(tmp_path, snapshot):
     assert result["l1_elimination_pct"] == 100 and result["verify_final"]["status"] == "NOT_CONFIGURED"
     assert result["patch_seconds"] > 0 and result["revision"]["commit"] == target["commit"]
     assert (repo / "models" / "demo.py").read_text() == "broken dirty working tree\n"
-    assert "100%" in (out / "BENCHMARK_REPORT.md").read_text("utf-8")
+    assert "100%" in (out / "benchmark_report.md").read_text("utf-8")
 
 
 def test_reject_missing_or_unpinned_revision(tmp_path, snapshot):

@@ -30,8 +30,11 @@ def check_size(path: Path) -> None:
 def linked(path: Path) -> bool:
     if path.is_symlink():
         return True
+    mount_tag = getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", None)
     return (
-        os.name == "nt" and getattr(path.lstat(), "st_reparse_tag", None) == stat.IO_REPARSE_TAG_MOUNT_POINT
+        os.name == "nt"
+        and mount_tag is not None
+        and getattr(path.lstat(), "st_reparse_tag", None) == mount_tag
     )
 
 
